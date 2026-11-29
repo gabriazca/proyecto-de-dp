@@ -1,186 +1,513 @@
-import java.util.List;
-import java.util.ArrayList;
+import java.util.LinkedHashSet;
+import java.util.Set;
+import java.util.Iterator;
 
 /**
- * Model the common elements of an Electric bike (EB) that operates 
- * within the simulation, moving towards a target and potentially recharging.
- * * @author David J. Barnes and Michael Kölling
- * @author DP classes 
+ * Modela los elementos comunes de una bicicleta eléctrica (EB) que funciona
+ * dentro de la simulación, desplazándose hacia un destino y pudiendo recargarse.
+ * @author Gabriel Marcos de Azcárate y Carlos de la Osa García
+ * @author DP classes
  * @version 2026.10.13
  */
-public class ElectricBike 
+public class ElectricBike
 {
-    //TODO: Complete this code
+    // ==================================================
+    // CONSTANTE
+    // ==================================================
 
     /**
-     * Constructor of class ElectricBike.
-     * @param company The EB's operating company. Must not be null.
-     * @param location The EB's starting {@link Location}. Must not be null.
-     * @param targetLocation The EB's final destination {@link Location}. Must not be null.
-     * @param id The identificator of the bike.
-     * @param batteryCapacity The maximum capacity of the battery.
-     * @throws NullPointerException If company, location, or targetLocation is null.
+     * Energía consumida por la bicicleta en cada paso de movimiento (Wh).
      */
-    public ElectricBike(EBCompany company, Location location, Location targetLocation, String id, int batteryCapacity)
+    private static final int MOVING_COST = 5;
+
+    // ==================================================
+    // ATRIBUTOS
+    // ==================================================
+
+    /**
+     * Identificador único de la bicicleta eléctrica, compuesto por 6 caracteres.
+     */
+    private String idBike;
+
+    /**
+     * Empresa a la que está suscrita la bicicleta eléctrica.
+     */
+    private EBCompany company;
+
+    /**
+     * Ubicación actual de la bicicleta en la ciudad.
+     */
+    private Location location;
+
+    /**
+     * Ubicación de destino a la que debe desplazarse la bicicleta.
+     */
+    private Location targetLocation;
+
+    /**
+     * Ubicación de la estación intermedia a la que debe ir la bicicleta
+     * para recargarse. Puede ser null si no necesita recargar.
+     */
+    private Location rechargingLocation;
+
+    /**
+     * Número de turnos que la bicicleta lleva parada sin desplazarse.
+     */
+    private int idleCount;
+
+    /**
+     * Capacidad máxima de la batería de la bicicleta, expresada en Wh.
+     */
+    private int batteryCapacity;
+
+    /**
+     * Nivel actual de energía de la batería, expresado en Wh.
+     */
+    private int batteryLevel;
+
+    /**
+     * Cantidad total de Wh que se han cargado en la bicicleta.
+     */
+    private int wsCharged;
+
+    /**
+     * Número total de recargas que ha realizado la bicicleta.
+     */
+    private int chargesCount;
+
+    /**
+     * Coste total de las recargas realizadas por la bicicleta, expresado en euros.
+     */
+    private float chargestCost;
+
+    /**
+     * Colección de docks en los que la bicicleta ha realizado alguna recarga.
+     * Mantiene el orden en el que se han añadido.
+     */
+    private Set<Dock> docks;
+
+    // ==================================================
+    // CONSTRUCTOR
+    // ==================================================
+
+    /**
+     * Constructor de la clase ElectricBike.
+     * @param company Empresa que gestiona la bicicleta eléctrica. No puede ser null.
+     * @param location Ubicación inicial de la bicicleta. No puede ser null.
+     * @param targetLocation Destino final de la bicicleta. No puede ser null.
+     * @param id Identificador de la bicicleta. No puede ser null.
+     * @param batteryCapacity Capacidad máxima de la batería. Debe ser no negativa.
+     * @throws NullPointerException Si company, location, targetLocation o id son null.
+     * @throws IllegalArgumentException Si la capacidad de la batería es negativa.
+     */
+    public ElectricBike(EBCompany company, Location location,
+                        Location targetLocation, String id, int batteryCapacity)
     {
-           //TODO: Complete this code
+        // Se comprueba que los parámetros obligatorios no sean nulos.
+        if (id == null || company == null || location == null || targetLocation == null) {
+            throw new NullPointerException("Ningún valor puede ser null");
+        }
+
+        // Se comprueba que la capacidad de la batería sea válida.
+        if (batteryCapacity < 0) {
+            throw new IllegalArgumentException(
+                "La capacidad de la batería no puede ser negativa");
+        }
+
+        idBike = id;
+        this.company = company;
+        this.location = location;
+        this.targetLocation = targetLocation;
+
+        // Se inicializan los contadores y valores de la batería.
+        idleCount = 0;
+        this.batteryCapacity = batteryCapacity;
+        batteryLevel = batteryCapacity;
+        wsCharged = 0;
+        chargesCount = 0;
+        chargestCost = 0;
+
+        // Se crea la colección de docks y se deja sin estación de recarga asignada.
+        docks = new LinkedHashSet<>();
+        rechargingLocation = null;
     }
 
+    // ==================================================
+    // GETTERS Y SETTERS
+    // ==================================================
+
     /**
-     * @return The id of the electric bike.
+     * Obtiene el identificador de la bicicleta eléctrica.
+     * @return El identificador de la bicicleta.
      */
     public String getIdBike()
     {
-         //TODO: Complete this code
-        return null;    
+        return idBike;
     }
 
     /**
-     * Set the current location.
-     * @param location Where it is. Must not be null.
-     * @throws NullPointerException If location is null.
-     */
-    public void setLocation(Location location)
-    {
-        //TODO: Complete this code
-    }
-
-    /**
-     * Get the final target location.
-     * @return Where this bike is ultimately headed.
+     * Obtiene la ubicación del destino final.
+     * @return El destino final de la bicicleta.
      */
     public Location getTargetLocation()
     {
-        //TODO: Complete this code
-        return null;    
+        return targetLocation;
     }
 
     /**
-     * Get the temporary recharging location.
-     * @return The {@link Location} of the next {@link BikeStation} to visit, or null if no recharge is planned.
+     * Obtiene la ubicación temporal de recarga.
+     * @return La ubicación de la próxima BikeStation que debe visitar,
+     * o null si no hay ninguna recarga planificada.
      */
     public Location getRechargingLocation()
     {
-        //TODO: Complete this code
-        return null;
-    }
-
-
-    /**
-     * Set the required final target location.
-     * @param location Where to go. Must not be null.
-     * @throws NullPointerException If location is null.
-     */
-    public void setTargetLocation(Location location)
-    {
-        //TODO: Complete this code
+        return rechargingLocation;
     }
 
     /**
-     * Calculates the optimal route for the bike. 
-     * If there isn't enough battery to reach the target, it attempts to find an intermediate 
-     * {@link BikeStation} and sets it as the {@code rechargingLocation}.
-     */
-    public void calculateRoute()
-    {
-        //TODO: Complete this code
-    }
-
-    /**
-     * Gets a string representation of the planned route, including the recharging stop if one exists.
-     * @return A string showing the route: {@code currentLocation -> [rechargingLocation ->] targetLocation}.
+     * Obtiene una representación en texto de la ruta planificada,
+     * incluyendo la parada de recarga si existe.
+     * @return Una cadena que muestra la ruta.
      */
     public String getStringRoute()
     {
-       //TODO: Complete this code
-       return null;
+        String resultado;
+
+        // Se comienza indicando la ubicación actual.
+        resultado = location + " -> ";
+
+        // Si existe una estación de recarga, se incluye en la ruta.
+        if (rechargingLocation != null) {
+            resultado = resultado + rechargingLocation + " -> ";
+        }
+
+        // Se añade el destino final.
+        resultado = resultado + targetLocation;
+
+        return resultado;
     }
 
     /**
-     * Checks if the current battery level is sufficient to cover a given distance.
-     * //TODO complete the JavaDoc comments
+     * Establece la ubicación temporal de recarga de la bicicleta.
+     * @param location Ubicación de la estación donde debe recargarse.
+     * Puede ser null si no hay ninguna recarga planificada.
      */
-    public boolean enoughBattery(   )
+    public void setRechargingLocation(Location location)
     {
-        //TODO: Complete this code
-        return true;
+        rechargingLocation = location;
     }
 
     /**
-     * Determines the optimal intermediate {@link BikeStation} to visit for recharging
-     * if the bike cannot reach the final target directly.
-     * Sets {@code rechargingLocation} to the chosen station's location.
+     * Establece la ubicación actual de la bicicleta.
+     * @param location Ubicación en la que se encuentra. No puede ser null.
+     * @throws NullPointerException Si location es null.
      */
-    public void calculateRechargingPosition()
+    public void setLocation(Location location)
     {
-        //TODO: Complete this code
+        // Se evita asignar una ubicación nula.
+        if (location == null) {
+            throw new NullPointerException("El valor no puede ser null");
+        }
+
+        this.location = location;
     }
 
     /**
-     * Get the Manhattan-like distance to the final target location from the current location.
-     * @return The distance to the target location.
+     * Establece la ubicación del destino final.
+     * @param location Lugar al que debe dirigirse. No puede ser null.
+     * @throws NullPointerException Si location es null.
+     */
+    public void setTargetLocation(Location location)
+    {
+        // Se comprueba que el nuevo destino sea válido.
+        if (location == null) {
+            throw new NullPointerException("El valor no puede ser null");
+        }
+
+        targetLocation = location;
+    }
+
+    // ==================================================
+    // MÉTODOS
+    // ==================================================
+
+    /**
+     * Obtiene la distancia desde la ubicación actual hasta la posición
+     * a la que debe desplazarse la bicicleta.
+     * @return La distancia hasta la siguiente posición de destino.
      */
     public int distanceToTheTargetLocation()
     {
-        //TODO: Complete this code 
-        return 0;
+        int pasos;
+
+        // Se comprueba si la bicicleta tiene que dirigirse a una estación.
+        if (rechargingLocation != null) {
+            pasos = location.distancia(rechargingLocation);
+        } else {
+            // Si no necesita recargar, se dirige al destino final.
+            pasos = location.distancia(targetLocation);
+        }
+
+        return pasos;
     }
 
     /**
-     * Simulates the recharging process when the bike arrives at a {@code rechargingLocation}.
-     * The battery is charged to full capacity, the cost is calculated, and the route is recalculated.
-     * //TODO complete the JavaDoc comments
+     * Comprueba si el nivel actual de batería es suficiente
+     * para llegar al destino final.
+     * @return true si tiene batería suficiente, false en caso contrario.
      */
-    public void recharge(   )
+    public boolean enoughBattery()
     {
-        //TODO: Complete this code 
-    } 
+        boolean bandera = true;
+
+        // Se calcula la energía necesaria para llegar al destino final.
+        int pasos = location.distancia(targetLocation);
+        int energiaNecesaria = pasos * MOVING_COST;
+
+        if (energiaNecesaria > batteryLevel) {
+            bandera = false;
+        }
+
+        return bandera;
+    }
 
     /**
-     * Increments the count of recharges performed by this bike.
-     * //TODO complete the JavaDoc comments
+     * Incrementa el número de recargas realizadas por esta bicicleta.
      */
     public void incrementCharges()
     {
-        //TODO: Complete this code 
+        chargesCount++;
     }
 
     /**
-     * Adds a cost amount to the total charges cost.
-     * //TODO complete the JavaDoc comments
+     * Añade el coste de una recarga al coste total acumulado.
+     * @param docks Dock utilizado para realizar la recarga.
      */
-    public void incrementChargesCost(   )
+    public void incrementChargesCost(Dock docks)
     {
-        //TODO: Complete this code 
-    }   
+        // Se calcula la energía que necesita la bicicleta para llenarse.
+        int wh = batteryCapacity - batteryLevel;
+
+        // Se multiplica la energía cargada por la tarifa del dock.
+        chargestCost = chargestCost + (wh * docks.getChargingFee());
+    }
 
     /**
-     * Carries out a single step of the bike's actions.
-     * Moves one step towards the target (recharging or final) or stays idle.
-     * //TODO complete the JavaDoc comments
+     * Reduce el nivel de batería según el coste energético
+     * de un paso de movimiento (5 Wh).
+     * Se asegura de que el nivel de batería no sea inferior a cero.
      */
-    public void act(   )
+    public void reduceBatteryLevel()
     {
-       //TODO: Complete this code 
+        if (batteryLevel > 0) {
+            batteryLevel = batteryLevel - MOVING_COST;
+
+            // Se evita que la batería tenga un valor negativo.
+            if (batteryLevel < 0) {
+                batteryLevel = 0;
+            }
+        } else {
+            batteryLevel = 0;
+        }
     }
 
     /**
-     * Reduces the battery level by the cost of one movement step (defined in {@link EBCompany#MOVINGCOST}).
-     * Ensures the battery level does not go below zero.
+     * Determina la mejor BikeStation intermedia que debe visitar
+     * la bicicleta para recargarse si no puede llegar a su destino final.
+     * Establece rechargingLocation con la ubicación de la estación elegida.
      */
-    public void reduceBatteryLevel(){
-       //TODO: Complete this code 
+    public void calculateRechargingPosition()
+    {
+        int menorDistancia = Integer.MAX_VALUE;
+
+        // Si tiene batería suficiente, no necesita una estación intermedia.
+        if (enoughBattery()) {
+            rechargingLocation = null;
+        } else {
+            // Se recorren las estaciones disponibles de la empresa.
+            Iterator<BikeStation> it = company.getStations().iterator();
+
+            while (it.hasNext()) {
+                BikeStation station = it.next();
+
+                // Se calcula la energía necesaria para llegar a la estación.
+                int distanciaActual = location.distancia(station.getLocation());
+                int energiaNecesaria = distanciaActual * MOVING_COST;
+
+                // Solo se consideran las estaciones que puede alcanzar.
+                if (batteryLevel >= energiaNecesaria) {
+                    int distanciaLlegada =
+                        station.getLocation().distancia(targetLocation);
+
+                    // Se calcula la distancia total pasando por esa estación.
+                    int distanciaTotal = distanciaActual + distanciaLlegada;
+
+                    // Se guarda la estación que ofrece la ruta más corta.
+                    if (menorDistancia > distanciaTotal) {
+                        menorDistancia = distanciaTotal;
+                        rechargingLocation = station.getLocation();
+                    }
+                }
+            }
+        }
     }
 
     /**
-     * Returns a detailed string representation of the electric bike.
-     * @return A string containing the bike's name, plate, battery info, charge counts, costs, idle count, and route.
+     * Calcula la ruta óptima para la bicicleta.
+     * Si tiene batería suficiente para llegar a su destino, irá directamente.
+     * Si no tiene suficiente batería, buscará una estación intermedia para recargar.
+     */
+    public void calculateRoute()
+    {
+        // Si tiene batería suficiente, se elimina la parada de recarga.
+        if (enoughBattery()) {
+            rechargingLocation = null;
+        } else {
+            calculateRechargingPosition();
+        }
+    }
+
+    /**
+     * Simula el proceso de recarga cuando la bicicleta llega
+     * a una rechargingLocation.
+     * La batería se carga completamente, se calcula el coste
+     * y se vuelve a calcular la ruta.
+     */
+    public void recharge()
+    {
+        // Se obtiene la estación que corresponde a la ubicación de recarga.
+        BikeStation station = company.getBikeStation(rechargingLocation);
+
+        // Se busca un dock libre en la estación.
+        Dock dockLibre = null;
+
+        if (station != null) {
+            for (Dock dock : station.getDocks()) {
+                if (dock.isFree()) {
+                    dockLibre = dock;
+                    break;
+                }
+            }
+        }
+
+        // Si se encuentra un dock libre, se realiza la recarga.
+        if (dockLibre != null) {
+            int whCargados = batteryCapacity - batteryLevel;
+            float coste = whCargados * dockLibre.getChargingFee();
+
+            // Se actualizan los datos de la bicicleta.
+            docks.add(dockLibre);
+            wsCharged = wsCharged + whCargados;
+            incrementCharges();
+            incrementChargesCost(dockLibre);
+
+            // Se completa la batería.
+            batteryLevel = batteryCapacity;
+
+            // Se actualizan los datos del dock utilizado.
+            dockLibre.addElectricBike(this);
+            dockLibre.updateCollectedAmount(coste);
+
+            // Se calcula de nuevo la ruta con la batería completa.
+            calculateRoute();
+        }
+    }
+
+    /**
+     * Realiza una acción de la bicicleta durante un turno de la simulación.
+     * La bicicleta se mueve hacia su destino o hacia la estación de recarga.
+     * Si ya ha llegado a su destino, incrementa el contador idleCount.
+     */
+    public void act()
+    {
+        // Si ya ha llegado a su destino final, permanece parada.
+        if (location.equals(targetLocation)) {
+            idleCount++;
+        } else {
+            Location destino;
+
+            // Se decide si debe dirigirse a la estación o al destino final.
+            if (rechargingLocation != null) {
+                destino = rechargingLocation;
+            } else {
+                destino = targetLocation;
+            }
+
+            // Se calcula la siguiente posición y se consume batería.
+            Location siguiente = location.siguienteUbicacion(destino);
+            reduceBatteryLevel();
+            location = siguiente;
+
+            // Si llega a la estación de recarga, intenta recargar.
+            if (rechargingLocation != null &&
+                location.equals(rechargingLocation)) {
+                recharge();
+            }
+        }
+    }
+
+    // ==================================================
+    // EQUALS Y HASHCODE
+    // ==================================================
+
+    /**
+     * Comprueba si dos bicicletas eléctricas son iguales.
+     * Dos bicicletas son iguales si tienen el mismo identificador.
+     * @param otro Objeto con el que se compara esta bicicleta.
+     * @return true si ambas bicicletas tienen el mismo identificador,
+     * false en caso contrario.
      */
     @Override
-    public String toString(){
-        //TODO: Complete this code 
-        return null;
+    public boolean equals(Object otro)
+    {
+        boolean resultado;
+
+        // Si ambos objetos son el mismo, son iguales.
+        if (this == otro) {
+            resultado = true;
+        } else if (otro == null) {
+            resultado = false;
+        } else if (!(otro instanceof ElectricBike)) {
+            resultado = false;
+        } else {
+            // Se convierte el objeto para acceder a su identificador.
+            ElectricBike otra = (ElectricBike) otro;
+
+            // Se comprueba si ambas bicicletas tienen el mismo identificador.
+            resultado = this.idBike.equals(otra.idBike);
+        }
+
+        return resultado;
     }
 
-   
+    /**
+     * Calcula el código hash de la bicicleta eléctrica
+     * a partir de su identificador.
+     * @return Código hash del identificador de la bicicleta.
+     */
+    @Override
+    public int hashCode()
+    {
+        return idBike.hashCode();
+    }
+
+    // ==================================================
+    // TOSTRING
+    // ==================================================
+
+    /**
+     * Devuelve una representación detallada de la bicicleta eléctrica.
+     * @return Una cadena que contiene los datos de la bicicleta.
+     */
+    @Override
+    public String toString()
+    {
+        return "(ElectricBike: " + idBike + ", "
+            + batteryCapacity + "wh, "
+            + batteryLevel + "wh, "
+            + chargesCount + ", "
+            + chargestCost + "€, "
+            + idleCount + ", "
+            + getStringRoute() + ")";
+    }
 }

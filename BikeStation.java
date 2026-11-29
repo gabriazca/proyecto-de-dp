@@ -5,6 +5,7 @@ import java.util.Iterator;
 /**
  * Modela una estación de carga de vehículos eléctricos.
  * Una estación de carga contiene varias unidades {@link Dock}.
+ * @author Gabriel Marcos de Azcárate y Carlos de la Osa García
  * @author Clases DP
  * @version 2026.10.13
  */
@@ -13,65 +14,81 @@ public class BikeStation
     // ==================================================
     // ATRIBUTOS
     // ==================================================
+
     /**
      * Identificador único de la estación, compuesto por 4 caracteres:
      * los 2 primeros son letras que indican la ciudad a la que pertenece
      * la estación y los 2 últimos son dígitos que identifican la estación
      * dentro de dicha ciudad.
      * Ejemplo: CC01.
-      */
-    private String idStation ;
+     */
+    private String idStation;
+
     /**
-     * Posición de la estación  en  la ciudad.
+     * Posición de la estación en la ciudad.
      */
     private Location location;
+
     /**
      * Colección de docks de la estación, ordenados según
-     * su velocidad de carga, tarifa e identificador
+     * su velocidad de carga, tarifa e identificador.
      */
-    private Set<Dock>   docks;
+    private Set<Dock> docks;
+
     // ==================================================
     // CONSTRUCTORES
     // ==================================================
 
     /**
      * Constructor de los objetos de la clase BikeStation.
-     *  Inicializa la colección de docks vacía.
+     * Inicializa la colección de docks vacía.
      */
     public BikeStation()
     {
+        // Se crea un TreeSet para mantener los docks ordenados.
         docks = new TreeSet<>(new ComparatorDocks());
     }
 
     /**
      * Constructor de los objetos de la clase BikeStation.
-     * @param identificador
-     * @param ubicacion 
+     * @param identificador Identificador de la estación. Debe tener 4 caracteres.
+     * @param ubicacion Ubicación de la estación. No puede ser null.
+     * @throws IllegalArgumentException Si el identificador es null o no tiene 4 caracteres.
+     * @throws NullPointerException Si la ubicación es null.
      */
     public BikeStation(String identificador, Location ubicacion)
     {
-        if(identificador==null || identificador.length() != 4 ) {
+        // Se comprueba que el identificador sea válido.
+        if (identificador == null || identificador.length() != 4) {
             throw new IllegalArgumentException(
-                        "Identificador introducido no valido" + identificador);
+                "Identificador introducido no válido: " + identificador);
         }
-        if(ubicacion == null ) {
-            throw new   NullPointerException(
-                        "Valor no valido de ubicaion");
+
+        // La estación debe tener una ubicación válida.
+        if (ubicacion == null) {
+            throw new NullPointerException(
+                "El valor de ubicación no puede ser null");
         }
-       idStation = identificador;
-       location = ubicacion;
-       docks = new TreeSet<>(new ComparatorDocks());
-       
+
+        idStation = identificador;
+        location = ubicacion;
+
+        // Se inicializa la colección manteniendo el orden de los docks.
+        docks = new TreeSet<>(new ComparatorDocks());
     }
+
     // ==================================================
-    // GETTERS y SETTERS
+    // GETTERS Y SETTERS
     // ==================================================
+
     /**
-     * @return La coleccion de docks que tiene la estacion
+     * @return La colección de docks que tiene la estación.
      */
-    public Set<Dock> getDocks(){
-       return  docks ;
+    public Set<Dock> getDocks()
+    {
+        return docks;
     }
+
     /**
      * @return El identificador único de la estación de carga.
      */
@@ -79,59 +96,64 @@ public class BikeStation
     {
         return idStation;
     }
+
     /**
-     * @return La ubicacion de la estacion.
+     * @return La ubicación de la estación.
      */
     public Location getLocation()
     {
         return location;
     }
+
     /**
      * Obtiene un objeto de tipo Dock de la colección docks.
      * @param identificador Identificador del dock que se desea obtener.
-     * @return Un objeto de tipo Dock.
+     * @return Un objeto de tipo Dock, o null si no se encuentra.
      */
-   public Dock getDock(String identificador)
-  {
-    Dock resultado = null;
-    boolean encontrado = false;
+    public Dock getDock(String identificador)
+    {
+        Dock resultado = null;
+        boolean encontrado = false;
 
-    Iterator<Dock> it = docks.iterator();
+        // Se recorre la colección hasta encontrar el dock buscado.
+        Iterator<Dock> it = docks.iterator();
 
-    while (it.hasNext() && !encontrado) {
-        Dock dock = it.next();
+        while (it.hasNext() && !encontrado) {
+            Dock dock = it.next();
 
-        if (dock.getIdDock().equals(identificador)) {
-            resultado = dock;
-            encontrado = true;
+            if (dock.getIdDock().equals(identificador)) {
+                resultado = dock;
+                encontrado = true;
+            }
         }
+
+        return resultado;
     }
 
-    return resultado;
-  }
-    
-       /**
+    /**
      * Obtiene el primer {@link Dock} libre que se encuentre en la estación.
-     * @return Un {@link Dock} libre.
-     * Nota: Se supone que existe al menos un dock libre cuando se llama
-     * a este método.
+     * @return Un {@link Dock} libre, o null si no hay ninguno.
      */
     public Dock getDockLibre()
-    { 
-     Dock resultado = null;
-     boolean encontrado = false;
-     
-     Iterator<Dock> it = docks.iterator();
-     
-    while (it.hasNext() && !encontrado){
-     Dock dock = it.next();
-     
-     if(dock.isFree()){
-        encontrado=true;
-        resultado = dock;
-        }}
-     return resultado;
-    }   
+    {
+        Dock resultado = null;
+        boolean encontrado = false;
+
+        // Se recorren los docks hasta encontrar uno disponible.
+        Iterator<Dock> it = docks.iterator();
+
+        while (it.hasNext() && !encontrado) {
+            Dock dock = it.next();
+
+            if (dock.isFree()) {
+                encontrado = true;
+                resultado = dock;
+            }
+        }
+
+        return resultado;
+    }
+
     /**
      * Establece la ubicación actual de la estación de carga.
      * @param ubicacion Dónde se encuentra. No puede ser null.
@@ -139,27 +161,35 @@ public class BikeStation
      */
     public void setUbicacion(Location ubicacion)
     {
-        if(ubicacion == null){
-          throw new NullPointerException("Ubicacion no valida a null");
+        // Se evita asignar una ubicación nula.
+        if (ubicacion == null) {
+            throw new NullPointerException("La ubicación no puede ser null");
         }
-        location=ubicacion;
+
+        location = ubicacion;
     }
+
     // ==================================================
-    // METODOS
+    // MÉTODOS
     // ==================================================
+
     /**
-      * Devuelve el número total de bicicletas recargadas
-      * en todos los docks de la estación.
-      * @return Número total de bicicletas recargadas.
+     * Devuelve el número total de bicicletas recargadas
+     * en todos los docks de la estación.
+     * @return Número total de bicicletas recargadas.
      */
     public int getNumberEVRecharged()
     {
-      int numrecargas = 0;
-      for(Dock dock :docks){
-        numrecargas= numrecargas + dock.getNumerEVRecharged();
+        int numrecargas = 0;
+
+        // Se suman las bicicletas recargadas en cada dock.
+        for (Dock dock : docks) {
+            numrecargas = numrecargas + dock.getNumerEVRecharged();
         }
-      return numrecargas;
+
+        return numrecargas;
     }
+
     /**
      * Añade un nuevo {@link Dock} a la estación.
      * @param darsena El nuevo dock.
@@ -167,61 +197,67 @@ public class BikeStation
      */
     public void anadirDock(Dock darsena)
     {
-     if (darsena == null) {
-        throw new NullPointerException("El dock no puede ser null");
-    }
+        // No se permite añadir un dock nulo.
+        if (darsena == null) {
+            throw new NullPointerException("El dock no puede ser null");
+        }
+
+        // El TreeSet lo incorpora manteniendo el orden establecido.
         docks.add(darsena);
     }
-    /**
-    * Implementa la igualdad entre estaciones de bicicletas.
-    * @param otro El objeto con el que se compara.
-    * @return true si el otro objeto es una estación con el mismo identificador;
-    *         false en caso contrario.
-    */
-    @Override
-    public boolean equals(Object otro){
-    boolean resultado;
-    // Si ambos objetos son el mismo, son iguales
-    if (this == otro )  {
-       resultado = true;
-    }else if (otro==null){
-       resultado= false;// Un objeto null nunca es igual a esta estacion
 
-    } else if (!(otro instanceof BikeStation)){
-       resultado = false;
-    }else{
-    // Convertimos el objeto para acceder a su identificador
-     BikeStation otra = (BikeStation) otro;
-    
-     resultado = this.idStation.equals(otra.idStation);
-     }   
+    /**
+     * Implementa la igualdad entre estaciones de bicicletas.
+     * @param otro El objeto con el que se compara.
+     * @return true si el otro objeto es una estación con el mismo identificador;
+     *         false en caso contrario.
+     */
+    @Override
+    public boolean equals(Object otro)
+    {
+        boolean resultado;
+
+        // Si ambos objetos son el mismo, son iguales.
+        if (this == otro) {
+            resultado = true;
+        } else if (otro == null) {
+            resultado = false;
+        } else if (!(otro instanceof BikeStation)) {
+            resultado = false;
+        } else {
+            // Se convierte el objeto para comparar sus identificadores.
+            BikeStation otra = (BikeStation) otro;
+            resultado = this.idStation.equals(otra.idStation);
+        }
+
         return resultado;
     }
-   /**
+
+    /**
      * Calcula el código hash de la estación.
      * @return El código hash basado en el identificador de la estación.
-    */
-   @Override
-   public int hashCode()
-   {
-    int resultado;
-
-    resultado = idStation.hashCode();
-
-    return resultado;
-    }
-    /**
-      * Devuelve una representación textual de la estación,
-      * incluyendo su identificador, el número de bicicletas
-      * recargadas y su localización.
-      * @return Una representación textual de la estación.
      */
-   @Override
-   public String toString()
-   {
-    return "(BikeStation: " + getIdentificador() + ", "
-        + getNumberEVRecharged() + ", " + getLocation() + ")";
-   }
-    
+    @Override
+    public int hashCode()
+    {
+        int resultado;
 
+        // Se utiliza el mismo atributo que en equals.
+        resultado = idStation.hashCode();
+
+        return resultado;
+    }
+
+    /**
+     * Devuelve una representación textual de la estación,
+     * incluyendo su identificador, el número de bicicletas
+     * recargadas y su localización.
+     * @return Una representación textual de la estación.
+     */
+    @Override
+    public String toString()
+    {
+        return "(BikeStation: " + getIdentificador() + ", "
+            + getNumberEVRecharged() + ", " + getLocation() + ")";
+    }
 }

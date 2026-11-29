@@ -1,81 +1,221 @@
-import java.util.*;
+import java.util.Set;
+import java.util.LinkedHashSet;
 
 /**
- * Models the operation of an Electric Bike (EB) Company. 
- * It manages a fleet of {@link ElectricBike}s and a network of {@link BikeStation}s.
- * * @author David J. Barnes and Michael Kölling
+ * Modela el funcionamiento de una empresa de bicicletas eléctricas (EB).
+ * Gestiona una flota de {@link ElectricBike} y una red de {@link BikeStation}.
+ * @author Gabriel Marcos de Azcárate y Carlos de la Osa García
  * @author DP classes
  * @version 2026.10.13
  */
-public class EBCompany  
+public class EBCompany
 {
-    //TODO: Complete this code
+    // ==================================================
+    // ATRIBUTOS
+    // ==================================================
 
     /**
-     * Constructor for objects of class EVCompany.
-     * @param name The name of the company.
+     * Nombre identificativo de la empresa.
+     */
+    private String name;
+
+    /**
+     * Conjunto de bicicletas eléctricas que están suscritas a la empresa.
+     */
+    private Set<ElectricBike> subscribedBikes;
+
+    /**
+     * Conjunto de estaciones de bicicletas que gestiona la empresa.
+     */
+    private Set<BikeStation> stations;
+
+    // ==================================================
+    // CONSTRUCTOR
+    // ==================================================
+
+    /**
+     * Constructor de objetos de la clase EBCompany.
+     * @param name Nombre de la empresa.
+     * @throws NullPointerException Si el nombre de la empresa es null.
      */
     public EBCompany(String name)
     {
-        //TODO: Complete this code
+        // Se comprueba que el nombre de la empresa no sea nulo.
+        if (name == null) {
+            throw new NullPointerException(
+                "El nombre de la empresa no puede ser null");
+        }
+
+        this.name = name;
+
+        // Se inicializan las colecciones vacías.
+        subscribedBikes = new LinkedHashSet<>();
+        stations = new LinkedHashSet<>();
+    }
+
+    // ==================================================
+    // GETTERS
+    // ==================================================
+
+    /**
+     * Obtiene el nombre de la empresa.
+     * @return Nombre identificativo de la empresa.
+     */
+    public String getName()
+    {
+        return name;
     }
 
     /**
-     * Adds an {@link ElectricBike} to the company's fleet.
-     * @param bike The electric bike to add.
+     * Obtiene el número total de estaciones que gestiona la empresa.
+     * @return Número total de estaciones.
      */
-    public void addElectricBike(ElectricBike bike)
-    {       
-        //TODO: Complete this code
+    public int getNumberOfStations()
+    {
+        // Se devuelve el número de elementos de la colección.
+        return stations.size();
     }
 
-    
     /**
-     * Adds a {@link BikeStation} to the company's network.
-     * @param station The bike station to add.
+     * Obtiene el número de bicicletas eléctricas suscritas a la empresa.
+     * @return Número total de bicicletas suscritas.
      */
-    public void addBikeStation(BikeStation station)
-    {       
-        //TODO: Complete this code
+    public int getNumberOfSubscribedBikes()
+    {
+        return subscribedBikes.size();
     }
-    
-    
+
     /**
-     * Retrieves a {@link BikeStation} by its unique ID.
-     * @param id The ID of the station to find.
-     * @return The {@link BikeStation} with the matching ID, or {@code null} if not found.
+     * Obtiene una BikeStation mediante su identificador único.
+     * @param id Identificador de la estación que se quiere buscar.
+     * @return La BikeStation cuyo identificador coincide,
+     * o null si no se encuentra.
      */
     public BikeStation getBikeStation(String id)
     {
-        //TODO: Complete this code
-        return null;
+        BikeStation resultado = null;
+
+        // Se recorren las estaciones hasta encontrar el identificador.
+        for (BikeStation station : stations) {
+            if (station.getIdentificador().equals(id)) {
+                resultado = station;
+                break;
+            }
+        }
+
+        return resultado;
     }
 
     /**
-     * Retrieves a {@link BikeStation} by its {@link Location}.
-     * @param location The {@link Location} of the station to find.
-     * @return The {@link BikeStation} at the matching location, or {@code null} if not found.
+     * Obtiene el conjunto de estaciones gestionadas por la empresa.
+     * @return Conjunto de estaciones.
+     */
+    public Set<BikeStation> getStations()
+    {
+        return stations;
+    }
+
+    /**
+     * Obtiene una BikeStation mediante su ubicación.
+     * @param location Ubicación de la estación que se quiere buscar.
+     * @return La BikeStation que se encuentra en esa ubicación,
+     * o null si no se encuentra.
      */
     public BikeStation getBikeStation(Location location)
     {
-        //TODO: Complete this code
-        return null;
+        BikeStation resultado = null;
+
+        // Se recorren las estaciones buscando la ubicación indicada.
+        for (BikeStation station : stations) {
+            if (station.getLocation().equals(location)) {
+                resultado = station;
+                break;
+            }
+        }
+
+        return resultado;
     }
-    
-    
+
+    // ==================================================
+    // MÉTODOS
+    // ==================================================
+
     /**
-     * @return The total number of managed {@link BikeStation}s.
+     * Añade una ElectricBike a la flota de la empresa.
+     * @param bike Bicicleta eléctrica que se quiere añadir.
      */
-    public int getNumberOfStations(){
-        //TODO: Complete this code
-        return 0;
+    public void addElectricBike(ElectricBike bike)
+    {
+        // Solo se añaden bicicletas que no sean nulas.
+        if (bike != null) {
+            subscribedBikes.add(bike);
+        }
     }
-    
+
     /**
-     * Clears all managed bikes and stations, resetting the company to an empty state.
+     * Añade una BikeStation a la red de estaciones de la empresa.
+     * @param station Estación de bicicletas que se quiere añadir.
      */
-    public void reset(){
-        //TODO: Complete this code
+    public void addBikeStation(BikeStation station)
+    {
+        // Solo se añaden estaciones que no sean nulas.
+        if (station != null) {
+            stations.add(station);
+        }
     }
-    
+
+    /**
+     * Elimina todas las bicicletas y estaciones gestionadas,
+     * dejando la empresa en un estado vacío.
+     */
+    public void reset()
+    {
+        // Se vacían ambas colecciones.
+        subscribedBikes.clear();
+        stations.clear();
+    }
+
+    // ==================================================
+    // EQUALS Y HASHCODE
+    // ==================================================
+
+    /**
+     * Comprueba si dos empresas son iguales.
+     * Dos empresas son iguales si tienen el mismo nombre.
+     * @param otro Objeto con el que se compara esta empresa.
+     * @return true si ambas empresas tienen el mismo nombre,
+     * false en caso contrario.
+     */
+    @Override
+    public boolean equals(Object otro)
+    {
+        boolean resultado;
+
+        // Si ambos objetos son el mismo, son iguales.
+        if (this == otro) {
+            resultado = true;
+        } else if (otro == null) {
+            resultado = false;
+        } else if (!(otro instanceof EBCompany)) {
+            resultado = false;
+        } else {
+            // Se convierte el objeto para acceder a su nombre.
+            EBCompany otra = (EBCompany) otro;
+
+            // Se comprueba si ambas empresas tienen el mismo nombre.
+            resultado = this.name.equals(otra.name);
+        }
+
+        return resultado;
+    }
+
+    /**
+     * Calcula el código hash de la empresa a partir de su nombre.
+     * @return Código hash del nombre de la empresa.
+     */
+    @Override
+    public int hashCode()
+    {
+        return name.hashCode();
+    }
 }

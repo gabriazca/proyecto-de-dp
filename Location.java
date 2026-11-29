@@ -1,8 +1,7 @@
-
 /**
  * Modela una ubicación en una ciudad formada por una cuadrícula
  * bidimensional mediante coordenadas (x, y).
- * @author David J. Barnes y Michael Kölling
+ * @author Gabriel Marcos de Azcárate y Carlos de la Osa García
  * @author Clases DP
  * @version 2026.10.13
  */
@@ -11,14 +10,17 @@ public class Location
     // ==================================================
     // ATRIBUTOS
     // ==================================================
+
     /**
      * Coordenada horizontal de la ubicación.
      */
     private int x;
+
     /**
      * Coordenada vertical de la ubicación.
      */
     private int y;
+
     // ==================================================
     // CONSTRUCTOR
     // ==================================================
@@ -31,20 +33,25 @@ public class Location
      */
     public Location(int x, int y)
     {
-        if(x < 0) {
+        // Se comprueba que las coordenadas no sean negativas.
+        if (x < 0) {
             throw new IllegalArgumentException(
-                        "Coordenada x negativa: " + x);
+                "Coordenada x negativa: " + x);
         }
-        if(y < 0) {
+
+        if (y < 0) {
             throw new IllegalArgumentException(
-                        "Coordenada y negativa: " + y);
+                "Coordenada y negativa: " + y);
         }
+
         this.x = x;
         this.y = y;
     }
+
     // ==================================================
     // GETTERS
     // ==================================================
+
     /**
      * @return La coordenada x.
      */
@@ -60,44 +67,51 @@ public class Location
     {
         return y;
     }
-     // ==================================================
-    // METODOS
+
     // ==================================================
+    // MÉTODOS
+    // ==================================================
+
     /**
      * Genera la siguiente ubicación a visitar en línea recta
      * hacia el destino.
      * @param destino La ubicación a la que queremos llegar.
      * @return La siguiente ubicación, un paso más cerca del destino.
      * Devuelve el destino si ya estamos en él.
-     * @throws NullPointerException si la localización de destino es null.
+     * @throws NullPointerException Si la localización de destino es null.
      */
     public Location siguienteUbicacion(Location destino)
     {
-         if(destino == null) {
-        throw new NullPointerException(
-              "La localizacion de destino no puede ser null");
+        // Se comprueba que el destino sea válido.
+        if (destino == null) {
+            throw new NullPointerException(
+                "La localización de destino no puede ser null");
         }
-        int nuevaX ,nuevaY;
-        // Avanzamos o retrocedemos en el eje X o no nos movemos
-        if(this.x == destino.x ){
-           nuevaX= this.x ;
-        
-        }else if (this.x< destino.x){
-            nuevaX = this.x + 1;   
+
+        int nuevaX, nuevaY;
+
+        // Avanzamos, retrocedemos o permanecemos en el mismo eje X.
+        if (this.x == destino.x) {
+            nuevaX = this.x;
+        } else if (this.x < destino.x) {
+            nuevaX = this.x + 1;
         } else {
             nuevaX = this.x - 1;
         }
-        // Avanzamos o retrocedemos en el eje Y o no nos movemos
-         if(this.y == destino.y ){
-           nuevaY= this.y ;
-        
-        }else if (this.y< destino.y){
-            nuevaY = this.y + 1;   
+
+        // Avanzamos, retrocedemos o permanecemos en el mismo eje Y.
+        if (this.y == destino.y) {
+            nuevaY = this.y;
+        } else if (this.y < destino.y) {
+            nuevaY = this.y + 1;
         } else {
             nuevaY = this.y - 1;
         }
-        Location location = new Location(nuevaX,nuevaY);
-        return  location;        
+
+        // Se crea una nueva ubicación con las coordenadas calculadas.
+        Location location = new Location(nuevaX, nuevaY);
+
+        return location;
     }
 
     /**
@@ -105,38 +119,48 @@ public class Location
      * desde esta ubicación hasta el destino, utilizando la
      * distancia de Chebyshev.
      * (El máximo de las diferencias absolutas de las coordenadas).
-     * @throws NullPointerException si la localización de destino es null.
      * @param destino La ubicación de destino.
      * @return El número de pasos necesarios.
+     * @throws NullPointerException Si la localización de destino es null.
      */
     public int distancia(Location destino)
-    { 
-        if(destino == null) {
-        throw new NullPointerException(
-              "La localizacion de destino no puede ser null");
-       }
-       int distancia;
-       int diferenciaX = destino.x - this.x; 
-       int diferenciaY= destino.y - this.y;
-       // Si la diferencia es negativa, la convertimos en positiva.
-       if(diferenciaX<0){
-          diferenciaX=diferenciaX*-1;
+    {
+        // Se comprueba que el destino no sea nulo.
+        if (destino == null) {
+            throw new NullPointerException(
+                "La localización de destino no puede ser null");
         }
-       if(diferenciaY<0){
-           diferenciaY=diferenciaY*-1;
+
+        int distancia;
+
+        // Se calculan las diferencias entre las coordenadas.
+        int diferenciaX = destino.x - this.x;
+        int diferenciaY = destino.y - this.y;
+
+        // Si alguna diferencia es negativa, se convierte en positiva.
+        if (diferenciaX < 0) {
+            diferenciaX = diferenciaX * -1;
         }
-       // Comparamos las dos diferencias y nos quedamos con la mayor. 
-        if(diferenciaX<diferenciaY){
-        distancia=diferenciaY;
-        }else if(diferenciaX>diferenciaY){
-        distancia=diferenciaX;
-       }else{
-        distancia=diferenciaX;//Si son iguales las ubicaciones
+
+        if (diferenciaY < 0) {
+            diferenciaY = diferenciaY * -1;
         }
-        
-       
-         return distancia;
+
+        // La distancia de Chebyshev utiliza la diferencia mayor.
+        if (diferenciaX < diferenciaY) {
+            distancia = diferenciaY;
+        } else if (diferenciaX > diferenciaY) {
+            distancia = diferenciaX;
+        } else {
+            distancia = diferenciaX;
+        }
+
+        return distancia;
     }
+
+    // ==================================================
+    // EQUALS Y HASHCODE
+    // ==================================================
 
     /**
      * Implementa la igualdad entre ubicaciones.
@@ -146,23 +170,27 @@ public class Location
      */
     @Override
     public boolean equals(Object otro)
-    { boolean resultado;
-     // Si ambos objetos son el mismo, son iguales
-    if (this == otro )  {
-       resultado = true;
-    }else if (otro==null){
-       resultado= false;// Un objeto null nunca es igual a esta ubicación
+    {
+        boolean resultado;
 
-    } else if (!(otro instanceof Location)){
-       resultado = false;
-    }else{
-    // Convertimos el objeto para acceder a sus coordenadas
-     Location otra = (Location) otro;
-    
-     resultado = this.x==otra.x && this.y==otra.y;
-     }   
+        // Si ambos objetos son el mismo, son iguales.
+        if (this == otro) {
+            resultado = true;
+        } else if (otro == null) {
+            resultado = false;
+        } else if (!(otro instanceof Location)) {
+            resultado = false;
+        } else {
+            // Se convierte el objeto para acceder a sus coordenadas.
+            Location otra = (Location) otro;
+
+            // Se comprueba que ambas coordenadas coincidan.
+            resultado = this.x == otra.x && this.y == otra.y;
+        }
+
         return resultado;
     }
+
     /**
      * Genera un código hash para la ubicación.
      * Utiliza los 16 bits superiores para el valor de y
@@ -175,14 +203,17 @@ public class Location
     {
         return (y << 16) + x;
     }
-    
+
+    // ==================================================
+    // TOSTRING
+    // ==================================================
+
     /**
      * @return Una representación de la ubicación con el formato "x-y".
      */
     @Override
-   public String toString()
-   {
-    return getX() + "-" + getY();
-   }
-
+    public String toString()
+    {
+        return getX() + "-" + getY();
+    }
 }

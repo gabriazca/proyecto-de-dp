@@ -2,7 +2,8 @@
  * Enumeration that defines the types of pre-configured demonstration scenarios 
  * for the simulation. Each type specifies the number of bikes, stations, 
  * and docks to be created.
- * * @author DP classes
+ * @author Gabriel Marcos de Azcárate y Carlos de la Osa García
+ * @author DP classes
  * @version 2025.20.10
  */
 public enum DemoType

@@ -4,6 +4,7 @@ import java.util.Comparator;
  * Compara dos objetos {@link Dock} según tres criterios:
  * velocidad de carga decreciente, tarifa de carga creciente
  * e identificador en orden ascendente.
+ * @author Gabriel Marcos de Azcárate y Carlos de la Osa García
  * @author DP Clasess
  * @version 2026.10.13
  */
