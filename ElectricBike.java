@@ -85,6 +85,8 @@ public class ElectricBike
      * Mantiene el orden en el que se han añadido.
      */
     private Set<Dock> docks;
+    
+    private int arrivingStep;
 
     // ==================================================
     // CONSTRUCTOR
@@ -126,6 +128,7 @@ public class ElectricBike
         wsCharged = 0;
         chargesCount = 0;
         chargestCost = 0;
+        arrivingStep = -1;
 
         // Se crea la colección de docks y se deja sin estación de recarga asignada.
         docks = new LinkedHashSet<>();
@@ -144,7 +147,28 @@ public class ElectricBike
     {
         return idBike;
     }
+    public int getArrivingStep() {
+    return arrivingStep;
+    }
+    public int getChargesCount()
+{
+    return chargesCount;
+}
 
+public int getWsCharged()
+{
+    return wsCharged;
+}
+
+public float getChargestCost()
+{
+    return chargestCost;
+}
+
+public Set<Dock> getDocks()
+{
+    return docks;
+}
     /**
      * Obtiene la ubicación del destino final.
      * @return El destino final de la bicicleta.
@@ -174,11 +198,11 @@ public class ElectricBike
         String resultado;
 
         // Se comienza indicando la ubicación actual.
-        resultado = location + " -> ";
+        resultado = location + " , ";
 
         // Si existe una estación de recarga, se incluye en la ruta.
         if (rechargingLocation != null) {
-            resultado = resultado + rechargingLocation + " -> ";
+            resultado = resultado + rechargingLocation + " , ";
         }
 
         // Se añade el destino final.
@@ -312,46 +336,57 @@ public class ElectricBike
     }
 
     /**
-     * Determina la mejor BikeStation intermedia que debe visitar
-     * la bicicleta para recargarse si no puede llegar a su destino final.
-     * Establece rechargingLocation con la ubicación de la estación elegida.
-     */
-    public void calculateRechargingPosition()
-    {
-        int menorDistancia = Integer.MAX_VALUE;
+ * Determina la mejor BikeStation intermedia que debe visitar
+ * la bicicleta para recargarse si no puede llegar a su destino.
+ * Establece rechargingLocation con la ubicación de la estación elegida.
+ */
+public void calculateRechargingPosition()
+{
+    int menorDistancia = Integer.MAX_VALUE;
+    Location estacionActual = null;
 
-        // Si tiene batería suficiente, no necesita una estación intermedia.
-        if (enoughBattery()) {
-            rechargingLocation = null;
-        } else {
-            // Se recorren las estaciones disponibles de la empresa.
-            Iterator<BikeStation> it = company.getStations().iterator();
+    rechargingLocation = null;
 
-            while (it.hasNext()) {
-                BikeStation station = it.next();
+    if (!enoughBattery()) {
 
-                // Se calcula la energía necesaria para llegar a la estación.
-                int distanciaActual = location.distancia(station.getLocation());
-                int energiaNecesaria = distanciaActual * MOVING_COST;
+        Iterator<BikeStation> it = company.getStations().iterator();
 
-                // Solo se consideran las estaciones que puede alcanzar.
-                if (batteryLevel >= energiaNecesaria) {
-                    int distanciaLlegada =
-                        station.getLocation().distancia(targetLocation);
+        while (it.hasNext()) {
+            BikeStation station = it.next();
 
-                    // Se calcula la distancia total pasando por esa estación.
-                    int distanciaTotal = distanciaActual + distanciaLlegada;
+            int distanciaActual =
+                location.distancia(station.getLocation());
 
-                    // Se guarda la estación que ofrece la ruta más corta.
-                    if (menorDistancia > distanciaTotal) {
-                        menorDistancia = distanciaTotal;
-                        rechargingLocation = station.getLocation();
-                    }
+            int energiaNecesaria = distanciaActual * MOVING_COST;
+
+            // Se guarda la estación en la que está la bicicleta.
+            if (location.equals(station.getLocation())) {
+                estacionActual = station.getLocation();
+            }
+
+            // No se elige la estación actual como primera parada.
+            if (!location.equals(station.getLocation()) &&
+                batteryLevel >= energiaNecesaria) {
+
+                int distanciaLlegada =
+                    station.getLocation().distancia(targetLocation);
+
+                int distanciaTotal =
+                    distanciaActual + distanciaLlegada;
+
+                if (distanciaTotal < menorDistancia) {
+                    menorDistancia = distanciaTotal;
+                    rechargingLocation = station.getLocation();
                 }
             }
         }
-    }
 
+        // Si no puede llegar a otra estación, permanece en la actual.
+        if (rechargingLocation == null && estacionActual != null) {
+            rechargingLocation = estacionActual;
+        }
+    }
+}
     /**
      * Calcula la ruta óptima para la bicicleta.
      * Si tiene batería suficiente para llegar a su destino, irá directamente.
@@ -373,78 +408,90 @@ public class ElectricBike
      * La batería se carga completamente, se calcula el coste
      * y se vuelve a calcular la ruta.
      */
-    public void recharge()
-    {
-        // Se obtiene la estación que corresponde a la ubicación de recarga.
-        BikeStation station = company.getBikeStation(rechargingLocation);
+    
+public void recharge()
+{
+    // Se obtiene la estación que corresponde a la ubicación de recarga.
+    BikeStation station = company.getBikeStation(rechargingLocation);
 
-        // Se busca un dock libre en la estación.
-        Dock dockLibre = null;
+    // Se busca un dock libre en la estación.
+    Dock dockLibre = null;
 
-        if (station != null) {
-            for (Dock dock : station.getDocks()) {
-                if (dock.isFree()) {
-                    dockLibre = dock;
-                    break;
-                }
+    if (station != null) {
+        for (Dock dock : station.getDocks()) {
+            if (dock.isFree()) {
+                dockLibre = dock;
+                break;
             }
         }
-
-        // Si se encuentra un dock libre, se realiza la recarga.
-        if (dockLibre != null) {
-            int whCargados = batteryCapacity - batteryLevel;
-            float coste = whCargados * dockLibre.getChargingFee();
-
-            // Se actualizan los datos de la bicicleta.
-            docks.add(dockLibre);
-            wsCharged = wsCharged + whCargados;
-            incrementCharges();
-            incrementChargesCost(dockLibre);
-
-            // Se completa la batería.
-            batteryLevel = batteryCapacity;
-
-            // Se actualizan los datos del dock utilizado.
-            dockLibre.addElectricBike(this);
-            dockLibre.updateCollectedAmount(coste);
-
-            // Se calcula de nuevo la ruta con la batería completa.
-            calculateRoute();
-        }
     }
+
+    // Si se encuentra un dock libre, se realiza la recarga.
+    if (dockLibre != null) {
+        int whCargados = batteryCapacity - batteryLevel;
+        float coste = whCargados * dockLibre.getChargingFee();
+
+        // Se actualizan los datos de la bicicleta.
+        docks.add(dockLibre);
+        wsCharged = wsCharged + whCargados;
+        incrementCharges();
+        incrementChargesCost(dockLibre);
+
+        // Se completa la batería.
+        batteryLevel = batteryCapacity;
+
+        // Se actualizan los datos del dock utilizado.
+        dockLibre.addElectricBike(this);
+        dockLibre.updateCollectedAmount(coste);
+
+        // Se calcula de nuevo la ruta con la batería completa.
+        calculateRoute();
+    }
+}
+
 
     /**
      * Realiza una acción de la bicicleta durante un turno de la simulación.
      * La bicicleta se mueve hacia su destino o hacia la estación de recarga.
      * Si ya ha llegado a su destino, incrementa el contador idleCount.
      */
-    public void act()
-    {
-        // Si ya ha llegado a su destino final, permanece parada.
-        if (location.equals(targetLocation)) {
-            idleCount++;
+public void act(int step)
+{
+    // Si ya ha llegado a su destino final, permanece parada.
+    if (location.equals(targetLocation)) {
+        idleCount++;
+    }
+    // Si ya está en la estación de recarga asignada, espera allí.
+    else if (rechargingLocation != null &&
+             location.equals(rechargingLocation)) {
+        idleCount++;
+    }
+    else {
+        Location destino;
+
+        // Se decide si debe dirigirse a la estación o al destino final.
+        if (rechargingLocation != null) {
+            destino = rechargingLocation;
         } else {
-            Location destino;
+            destino = targetLocation;
+        }
 
-            // Se decide si debe dirigirse a la estación o al destino final.
-            if (rechargingLocation != null) {
-                destino = rechargingLocation;
-            } else {
-                destino = targetLocation;
-            }
+        // Se calcula la siguiente posición y se consume batería.
+        Location siguiente = location.siguienteUbicacion(destino);
+        reduceBatteryLevel();
+        location = siguiente;
 
-            // Se calcula la siguiente posición y se consume batería.
-            Location siguiente = location.siguienteUbicacion(destino);
-            reduceBatteryLevel();
-            location = siguiente;
-
-            // Si llega a la estación de recarga, intenta recargar.
-            if (rechargingLocation != null &&
-                location.equals(rechargingLocation)) {
-                recharge();
-            }
+        // Si llega al destino final, se guarda el turno de llegada.
+        if (location.equals(targetLocation)) {
+            arrivingStep = step;
+        }
+        // Si llega a la estación, intenta recargar.
+        else if (rechargingLocation != null &&
+                 location.equals(rechargingLocation)) {
+            recharge();
         }
     }
+}
 
     // ==================================================
     // EQUALS Y HASHCODE
