@@ -1,71 +1,71 @@
-import static org.junit.Assert.*;
-import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
+import static org.junit.Assert.*;
 
 /**
- * Test implementation of the {@link Location} class.
- * Provides unit tests for methods like {@code distance()} and {@code nextLocation()}.
- * @author David J. Barnes and Michael Kölling
- * @version 2016.02.29
- * @version 2026.10.13 DP classes (adaptado a Java 8+)
+ * Pruebas de la clase Location.
+ *
+ * @author DP Classes
+ * @version 2026
  */
 public class LocationTest
 {
-    /**
-     * Default constructor for test class LocationTest.
-     */
-    public LocationTest()
-    {
-    }
+    // Fixtures: ubicaciones que utilizaremos en las pruebas.
+    private Location location1;
+    private Location location2;
 
     /**
-     * Sets up the test fixture.
-     * Called before every test case method.
+     * Prepara las ubicaciones necesarias antes de cada prueba.
      */
     @Before
     public void setUp()
     {
-        // No setup required for Location tests
+        location1 = new Location(2, 3);
+        location2 = new Location(7, 5);
     }
 
     /**
-     * Tears down the test fixture.
-     * Called after every test case method.
-     */
-    @After
-    public void tearDown()
-    {
-        // No teardown required for Location tests
-    }
-    
-    /**
-     * Test the {@code distance} method of the {@link Location} class.
-     * Checks distances from a central location to surrounding points.
+     * Comprueba que se calcula correctamente la distancia
+     * entre dos ubicaciones utilizando la distancia de Chebyshev.
      */
     @Test
     public void testDistance()
     {
-        //TODO: Complete this code
+        // La diferencia en X es 5 y en Y es 2.
+        assertEquals(5, location1.distancia(location2));
+
+        // Comprobamos también la distancia en sentido contrario.
+        assertEquals(5, location2.distancia(location1));
+
+        // La distancia de una ubicación a sí misma es cero.
+        assertEquals(0, location1.distancia(location1));
     }
-    
+
     /**
-     * Test the {@code nextLocation} method when the destination is adjacent 
-     * (one step away in any direction).
+     * Comprueba que se obtiene correctamente la siguiente ubicación
+     * al avanzar hacia un destino.
      */
     @Test
     public void testAdjacentLocations()
     {
-        //TODO: Complete this code
-    }
-    
-    /**
-     * Test the {@code nextLocation} method when the destination is not adjacent 
-     * (more than one step away).
-     */
-    @Test
-    public void testNonAdjacentLocations()
-    {
-        //TODO: Complete this code
+        // Desde (2,3), el siguiente paso hacia (7,5) es (3,4).
+        Location siguiente = location1.siguienteUbicacion(location2);
+
+        assertEquals(new Location(3, 4), siguiente);
+
+        // Comprobamos que la nueva ubicación está a un paso del origen.
+        assertEquals(1, location1.distancia(siguiente));
+
+        // Si solo cambia X, Y permanece igual.
+        Location siguienteHorizontal =
+            new Location(2, 3).siguienteUbicacion(new Location(5, 3));
+
+        assertEquals(new Location(3, 3), siguienteHorizontal);
+
+        // Si solo cambia Y, X permanece igual.
+        Location siguienteVertical =
+            new Location(2, 3).siguienteUbicacion(new Location(2, 6));
+
+        assertEquals(new Location(2, 4), siguienteVertical);
     }
 }
