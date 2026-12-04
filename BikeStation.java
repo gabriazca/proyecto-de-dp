@@ -1,6 +1,8 @@
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.Iterator;
+import java.util.HashSet;
+import java.util.Collections;
 
 /**
  * Modela una estación de carga de vehículos eléctricos.
@@ -53,8 +55,9 @@ public class BikeStation
      * Constructor de los objetos de la clase BikeStation.
      * @param identificador Identificador de la estación. Debe tener 4 caracteres.
      * @param ubicacion Ubicación de la estación. No puede ser null.
-     * @throws IllegalArgumentException Si el identificador es null o no tiene 4 caracteres.
-     * @throws NullPointerException Si la ubicación es null.
+     * @throws NullPointerException Si el identificador o la ubicación son null.
+     *@throws IllegalArgumentException Si el identificador no cumple el formato AA00 o no tiene 
+     * el tamaño indicado o es null
      */
     public BikeStation(String identificador, Location ubicacion)
     {
@@ -69,7 +72,14 @@ public class BikeStation
             throw new NullPointerException(
                 "El valor de ubicación no puede ser null");
         }
-
+        //Mejora usamos matches
+        //para que ademas el identificador cumpla con la funcion de que tenga dos letra
+        // y dos numeros 
+        if(!identificador.matches("[A-Za-z]{2}[0-9]{2}")){
+         throw new IllegalArgumentException(
+                "Identificador introducido no válido: " + identificador);
+            }
+        
         idStation = identificador;
         location = ubicacion;
 
@@ -86,7 +96,9 @@ public class BikeStation
      */
     public Set<Dock> getDocks()
     {
-        return docks;
+       //Usamos una mejorea poniendo un collections 
+       //con unmodifiable para que no puedan modificar la colection excepto la propia clase BikeStation
+        return Collections.unmodifiableSet(docks);
     }
 
     /**
@@ -94,6 +106,7 @@ public class BikeStation
      */
     public String getIdentificador()
     {
+       
         return idStation;
     }
 
@@ -175,20 +188,21 @@ public class BikeStation
 
     /**
      * Devuelve el número total de bicicletas recargadas
-     * en todos los docks de la estación.
+     * en todos los docks de la estación. 
      * @return Número total de bicicletas recargadas.
      */
-    public int getNumberEVRecharged()
-    {
-        int numrecargas = 0;
-
-        // Se suman las bicicletas recargadas en cada dock.
-        for (Dock dock : docks) {
-            numrecargas = numrecargas + dock.getNumerEVRecharged();
-        }
-
-        return numrecargas;
+    public int getNumberEVRecharged(){
+        //Si quieres contar con las bicletas sin repertir ninguna usamos hash 
+        Set <ElectricBike> bikes = new HashSet<>();
+        
+        for(Dock dock : docks){
+            
+         bikes.addAll(dock.getBikesRecharged());     
+       }
+       int total = bikes.size();
+       return total;
     }
+    
 
     /**
      * Añade un nuevo {@link Dock} a la estación.
