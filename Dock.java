@@ -74,6 +74,10 @@ public class Dock
             throw new IllegalArgumentException(
                 "Tarifa no válida y negativa: " + fee);
         }
+        if (!id.matches("[A-Za-z]{2}[0-9]{2}")) {
+         throw new IllegalArgumentException(
+             "Identificador introducido no válido: " + id);
+        }
 
         idDock = id;
         chargingSpeed = speed;
@@ -151,6 +155,35 @@ public class Dock
     // ==================================================
     // MÉTODOS
     // ==================================================
+    
+    /**
+    * Comprueba si una bicicleta eléctrica es compatible
+    * con este dock.
+    *
+    * @param eb bicicleta eléctrica que se quiere cargar.
+    * @return true si la bicicleta es compatible y false en caso contrario.
+    */
+    public boolean isCompatible(ElectricBike eb)
+    {
+           if (eb == null) {
+        throw new NullPointerException("La bicicleta no puede ser null");
+       }
+     return true;
+    }
+    /**
+     * Calcula el precio de la recarga de una bicicleta eléctrica
+     * en este dock.
+    
+    * @param wh cantidad de energía que se va a cargar.
+    * @return precio total de la recarga.
+    */
+    public float calculateChargingCost(int wh)
+    {
+        
+        float coste = wh * chargingFee;
+        return coste;
+
+    }
 
     /**
      * Añade una bicicleta eléctrica al conjunto de bicicletas
@@ -201,7 +234,18 @@ public class Dock
      */
     public float recharge(ElectricBike eb, int wh)
     {
-        float coste = wh * chargingFee;
+          if (eb == null) {
+        throw new NullPointerException("La bicicleta no puede ser null");
+       }
+ 
+          if (wh < 0) {
+        throw new IllegalArgumentException("Los Wh no pueden ser negativos");
+       }
+
+          if (!isCompatible(eb)) {
+        throw new IllegalArgumentException("Bicicleta no compatible con este dock");
+       }
+        float coste = calculateChargingCost(wh);
 
         updateCollectedAmount(coste);
         addElectricBike(eb);

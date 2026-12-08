@@ -460,45 +460,48 @@ public class ElectricBike
      * La batería se carga completamente, se calcula el coste
      * y se vuelve a calcular la ruta.
      */
-    public void recharge()
-    {
-        // Se obtiene la estación que corresponde a la ubicación de recarga.
-        BikeStation station = company.getBikeStation(rechargingLocation);
+public void recharge()
+{
+    // Se obtiene la estación que corresponde a la ubicación de recarga.
+    BikeStation station = company.getBikeStation(rechargingLocation);
 
-        // Se busca un dock libre en la estación.
-        Dock dockLibre = null;
+    // Se busca un dock libre en la estación.
+    Dock dockLibre = null;
 
-        if (station != null) {
-            for (Dock dock : station.getDocks()) {
-                if (dock.isFree()) {
-                    dockLibre = dock;
-                    break;
-                }
+    if (station != null) {
+        for (Dock dock : station.getDocks()) {
+            if (dock.isFree()) {
+                dockLibre = dock;
+                break;
             }
         }
-
-        // Si se encuentra un dock libre, se realiza la recarga.
-        if (dockLibre != null) {
-            int whCargados = batteryCapacity - batteryLevel;
-            float coste = whCargados * dockLibre.getChargingFee();
-
-            // Se actualizan los datos de la bicicleta.
-            docks.add(dockLibre);
-            wsCharged = wsCharged + whCargados;
-            incrementCharges();
-            incrementChargesCost(dockLibre);
-
-            // Se completa la batería.
-            batteryLevel = batteryCapacity;
-
-            // Se actualizan los datos del dock utilizado.
-            dockLibre.addElectricBike(this);
-            dockLibre.updateCollectedAmount(coste);
-
-            // Se calcula de nuevo la ruta con la batería completa.
-            calculateRoute();
-        }
     }
+
+    // Si se encuentra un dock libre, se realiza la recarga.
+    if (dockLibre != null) {
+        int whCargados = batteryCapacity - batteryLevel;
+
+        // Se actualizan los datos de la bicicleta.
+        docks.add(dockLibre);
+        wsCharged = wsCharged + whCargados;
+        incrementCharges();
+
+        // Se realiza la recarga desde el propio dock.
+        float coste = dockLibre.recharge(this, whCargados);
+
+        // Se actualiza el coste de la bicicleta.
+        chargestCost = chargestCost + coste;
+
+        // Se completa la batería.
+        batteryLevel = batteryCapacity;
+
+        // Se libera el dock al terminar la recarga.
+        dockLibre.release();
+
+        // Se calcula de nuevo la ruta con la batería completa.
+        calculateRoute();
+    }
+}
 
     /**
      * Realiza una acción de la bicicleta durante un turno de la simulación.

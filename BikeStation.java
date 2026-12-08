@@ -77,10 +77,7 @@ public class BikeStation
         //Mejora usamos matches
         //para que ademas el identificador cumpla con la funcion de que tenga dos letra
         // y dos numeros 
-        if(!identificador.matches("[A-Za-z]{2}[0-9]{2}")){
-         throw new IllegalArgumentException(
-                "Identificador introducido no válido: " + identificador);
-            }
+
         
         idStation = identificador;
         location = ubicacion;
