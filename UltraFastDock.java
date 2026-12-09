@@ -1,4 +1,3 @@
-
 /**
  * Modela un dock de carga ultrarrápida que permite cargar
  * bicicletas eléctricas de tipo PremiumEB y aplica
@@ -27,9 +26,10 @@ public class UltraFastDock extends Dock
      *
      * @param eb bicicleta eléctrica que se quiere cargar.
      * @return true si es PremiumEB y false en caso contrario.
+     * @throws NullPointerException si la bicicleta es null.
      */
     @Override
-    public boolean isCompatible(ElectricBike eb)
+    protected boolean isCompatible(ElectricBike eb)
     {
         if (eb == null) {
             throw new NullPointerException(
@@ -47,7 +47,7 @@ public class UltraFastDock extends Dock
      * @return precio total de la recarga con recargo.
      */
     @Override
-    public float calculateChargingCost(int wh)
+    protected float calculateChargingCost(int wh)
     {
         float coste = wh * getChargingFee();
 

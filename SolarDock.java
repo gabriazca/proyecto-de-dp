@@ -1,4 +1,3 @@
-
 /**
  * Modela un dock solar que permite cargar bicicletas
  * eléctricas de tipo UrbanEB y aplica un descuento
@@ -27,9 +26,10 @@ public class SolarDock extends Dock
      *
      * @param eb bicicleta eléctrica que se quiere cargar.
      * @return true si es UrbanEB y false en caso contrario.
+     * @throws NullPointerException si la bicicleta es null.
      */
     @Override
-    public boolean isCompatible(ElectricBike eb)
+    protected boolean isCompatible(ElectricBike eb)
     {
         if (eb == null) {
             throw new NullPointerException(
@@ -47,7 +47,7 @@ public class SolarDock extends Dock
      * @return precio total de la recarga con descuento.
      */
     @Override
-    public float calculateChargingCost(int wh)
+    protected float calculateChargingCost(int wh)
     {
         float coste = wh * getChargingFee();
 

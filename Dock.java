@@ -10,7 +10,7 @@ import java.util.LinkedHashSet;
  * @author Clases DP
  * @version 2026.10.13
  */
-public class Dock
+public abstract class Dock
 {
     // ==================================================
     // ATRIBUTOS
@@ -74,7 +74,7 @@ public class Dock
             throw new IllegalArgumentException(
                 "Tarifa no válida y negativa: " + fee);
         }
-        if (!id.matches("[A-Za-z]{2}[0-9]{2}")) {
+        if (!id.matches("[A-Za-z]{2}[0-9]{2}_[0-9]{3}")) {
          throw new IllegalArgumentException(
              "Identificador introducido no válido: " + id);
         }
@@ -163,13 +163,7 @@ public class Dock
     * @param eb bicicleta eléctrica que se quiere cargar.
     * @return true si la bicicleta es compatible y false en caso contrario.
     */
-    public boolean isCompatible(ElectricBike eb)
-    {
-           if (eb == null) {
-        throw new NullPointerException("La bicicleta no puede ser null");
-       }
-     return true;
-    }
+    protected abstract boolean isCompatible(ElectricBike eb);
     /**
      * Calcula el precio de la recarga de una bicicleta eléctrica
      * en este dock.
@@ -177,13 +171,7 @@ public class Dock
     * @param wh cantidad de energía que se va a cargar.
     * @return precio total de la recarga.
     */
-    public float calculateChargingCost(int wh)
-    {
-        
-        float coste = wh * chargingFee;
-        return coste;
-
-    }
+    protected abstract float calculateChargingCost(int wh);
 
     /**
      * Añade una bicicleta eléctrica al conjunto de bicicletas
@@ -232,7 +220,7 @@ public class Dock
      * @param wh Cantidad de energía cargada, expresada en Wh.
      * @return Coste total de la recarga en euros.
      */
-    public float recharge(ElectricBike eb, int wh)
+    public final  float recharge(ElectricBike eb, int wh)
     {
           if (eb == null) {
         throw new NullPointerException("La bicicleta no puede ser null");

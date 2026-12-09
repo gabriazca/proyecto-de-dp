@@ -1,4 +1,3 @@
-
 /**
  * Modela un dock prioritario que permite cargar únicamente
  * bicicletas eléctricas de tipo PriorityEB.
@@ -26,9 +25,10 @@ public class PriorityDock extends Dock
      *
      * @param eb bicicleta eléctrica que se quiere cargar.
      * @return true si es PriorityEB y false en caso contrario.
+     * @throws NullPointerException si la bicicleta es null.
      */
     @Override
-    public boolean isCompatible(ElectricBike eb)
+    protected boolean isCompatible(ElectricBike eb)
     {
         if (eb == null) {
             throw new NullPointerException(
@@ -36,5 +36,18 @@ public class PriorityDock extends Dock
         }
 
         return eb instanceof PriorityEB;
+    }
+
+    /**
+     * Calcula el precio de la recarga con la tarifa normal.
+     *
+     * @param wh cantidad de energía que se va a cargar.
+     * @return precio total de la recarga.
+     */
+    @Override
+    protected float calculateChargingCost(int wh)
+    {
+        float coste = wh * getChargingFee();
+        return coste;
     }
 }
