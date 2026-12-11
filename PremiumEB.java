@@ -1,33 +1,39 @@
-
 /**
- * Write a description of class PremiumEB here.
- * 
- * @author (your name) 
- * @version (a version number or a date)
+ * Representa una bicicleta eléctrica de tipo Premium.
+ * Solo puede recargar en docks UltraFastDock.
  */
 public class PremiumEB extends ElectricBike
 {
-    // instance variables - replace the example below with your own
-    private int x;
-
     /**
-     * Constructor for objects of class PremiumEB
+     * Constructor de PremiumEB.
+     *
+     * @param company empresa a la que pertenece la bicicleta
+     * @param location localización inicial
+     * @param targetLocation localización de destino
+     * @param id identificador de la bicicleta
+     * @param batteryCapacity capacidad de la batería
      */
     public PremiumEB(EBCompany company, Location location,
-                        Location targetLocation, String id, int batteryCapacity)
+                     Location targetLocation, String id,
+                     int batteryCapacity)
     {
-      super(company,location,targetLocation,id,batteryCapacity)  ;     
+        super(company, location, targetLocation, id, batteryCapacity);
+    }
+     /**
+     * Selecciona el UltraFastDock más rápido al que puede llegar.
+     */
+    @Override
+    public void calculateRechargingPosition()
+    {
+        // Aquí implementaremos la selección del dock.
     }
 
     /**
-     * An example of a method - replace this comment with your own
-     * 
-     * @param  y   a sample parameter for a method
-     * @return     the sum of x and y 
+     * Realiza la recarga y notifica a la empresa.
      */
-    public int sampleMethod(int y)
+    @Override
+    public void recharge()
     {
-        // put your code here
-        return x + y;
+        // Aquí implementaremos la recarga y la notificación.
     }
 }
