@@ -22,7 +22,6 @@ public class CommonEB extends ElectricBike
     }
 
     /**
-<<<<<<< HEAD
      * Calcula la posición de recarga más conveniente.
      * Selecciona un StandardDock al que pueda llegar.
      */
@@ -79,13 +78,5 @@ public class CommonEB extends ElectricBike
             // Se notifica a la empresa de la recarga.
             company.notifyRecharge(dockLibre);
         }
-=======
-     * Realiza la recarga y notifica a la empresa.
-     */
-    @Override
-    public void recharge()
-    {
-        // Aquí implementaremos la recarga y la notificación.
->>>>>>> 993b18e944c81260089cf6fcb9011bee1d24cfe0
     }
 }

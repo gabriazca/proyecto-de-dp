@@ -1,70 +1,37 @@
+
 /**
  * Representa una bicicleta eléctrica de tipo Premium.
  * Solo puede recargar en docks UltraFastDock.
-<<<<<<< HEAD
  *
  * @author
  * @version
-=======
->>>>>>> 993b18e944c81260089cf6fcb9011bee1d24cfe0
  */
 public class PremiumEB extends ElectricBike
 {
     /**
      * Constructor de PremiumEB.
      *
-<<<<<<< HEAD
      * @param company Compañía a la que pertenece la bicicleta.
      * @param location Ubicación inicial de la bicicleta.
      * @param targetLocation Destino de la bicicleta.
      * @param id Identificador de la bicicleta.
      * @param batteryCapacity Capacidad máxima de la batería.
-=======
-     * @param company empresa a la que pertenece la bicicleta
-     * @param location localización inicial
-     * @param targetLocation localización de destino
-     * @param id identificador de la bicicleta
-     * @param batteryCapacity capacidad de la batería
->>>>>>> 993b18e944c81260089cf6fcb9011bee1d24cfe0
      */
     public PremiumEB(EBCompany company, Location location,
                      Location targetLocation, String id,
                      int batteryCapacity)
     {
         super(company, location, targetLocation, id, batteryCapacity);
-<<<<<<< HEAD
-=======
-    }
-     /**
-     * Selecciona el UltraFastDock más rápido al que puede llegar.
-     */
-    @Override
-    public void calculateRechargingPosition()
-    {
-        // Aquí implementaremos la selección del dock.
->>>>>>> 993b18e944c81260089cf6fcb9011bee1d24cfe0
     }
 
     /**
-<<<<<<< HEAD
      * Calcula la posición de recarga más conveniente.
      * Selecciona el UltraFastDock más rápido al que puede llegar.
-=======
-     * Realiza la recarga y notifica a la empresa.
->>>>>>> 993b18e944c81260089cf6fcb9011bee1d24cfe0
      */
     @Override
-<<<<<<< HEAD
     public void calculateRechargingPosition()
-=======
-    public void recharge()
->>>>>>> 993b18e944c81260089cf6fcb9011bee1d24cfe0
     {
-<<<<<<< HEAD
         // Aquí implementaremos la selección del dock.
-=======
-        // Aquí implementaremos la recarga y la notificación.
->>>>>>> 993b18e944c81260089cf6fcb9011bee1d24cfe0
     }
 
     /**
