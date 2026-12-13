@@ -45,6 +45,11 @@ public abstract class Dock
      * Indica si el dock está disponible para realizar una recarga.
      */
     private boolean free;
+    /**
+     * Compañia a la que pertenece el dock
+     */
+    private EBCompany company;
+
 
     // ==================================================
     // CONSTRUCTOR
@@ -58,7 +63,7 @@ public abstract class Dock
      * @param fee Tarifa de carga. Debe ser no negativa.
      * @throws IllegalArgumentException Si algún parámetro no es válido.
      */
-    public Dock(String id, int speed, float fee)
+    public Dock(String id, int speed, float fee,EBCompany company)
     {
         if (id == null || id.length() != 8) {
             throw new IllegalArgumentException(
@@ -85,6 +90,7 @@ public abstract class Dock
         bikesRecharged = new LinkedHashSet<>();
         amountCollected = 0;
         free = true;
+        this.company = company;
     }
 
     // ==================================================

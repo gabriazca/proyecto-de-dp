@@ -1,4 +1,3 @@
-
 /**
  * Modela un dock estándar que permite cargar bicicletas
  * eléctricas de tipo CommonEB y UrbanEB.
@@ -14,10 +13,11 @@ public class StandardDock extends Dock
      * @param id identificador del dock.
      * @param speed velocidad de carga del dock.
      * @param fee tarifa de carga del dock.
+     * @param company compañía a la que pertenece el dock.
      */
-    public StandardDock(String id, int speed, float fee)
+    public StandardDock(String id, int speed, float fee, EBCompany company)
     {
-        super(id, speed, fee);
+        super(id, speed, fee, company);
     }
 
     /**
@@ -38,6 +38,7 @@ public class StandardDock extends Dock
 
         return eb instanceof CommonEB || eb instanceof UrbanEB;
     }
+
     /**
      * Calcula el precio de la recarga con la tarifa normal.
      *
@@ -47,7 +48,8 @@ public class StandardDock extends Dock
     @Override
     protected float calculateChargingCost(int wh)
     {
-      float coste=  wh * getChargingFee();
-    return coste;
+        float coste = wh * getChargingFee();
+
+        return coste;
     }
 }

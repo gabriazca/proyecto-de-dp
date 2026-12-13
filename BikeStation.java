@@ -116,6 +116,30 @@ public class BikeStation
     {
         return location;
     }
+    /**
+     * Devuelve la posición de un dock dentro de la estación.
+     *
+     * @param dock Dock cuya posición queremos conocer.
+     * @return Posición del dock.
+     */
+    public int getDockPosition(Dock dock)
+   {
+    int position = 0;
+    boolean found = false;
+
+    for (Dock current : docks) {
+        if (!found) {
+            if (current.equals(dock)) {
+                found = true;
+            }
+            else {
+                position++;
+            }
+        }
+    }
+
+    return position;
+    }
 
     /**
      * Obtiene un objeto de tipo Dock de la colección docks.

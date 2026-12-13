@@ -13,10 +13,11 @@ public class PriorityDock extends Dock
      * @param id identificador del dock.
      * @param speed velocidad de carga del dock.
      * @param fee tarifa de carga del dock.
+     * @param company compañía a la que pertenece el dock.
      */
-    public PriorityDock(String id, int speed, float fee)
+    public PriorityDock(String id, int speed, float fee, EBCompany company)
     {
-        super(id, speed, fee);
+        super(id, speed, fee, company);
     }
 
     /**

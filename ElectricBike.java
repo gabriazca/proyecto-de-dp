@@ -33,7 +33,7 @@ public class ElectricBike
     /**
      * Empresa a la que está suscrita la bicicleta eléctrica.
      */
-    private EBCompany company;
+    protected EBCompany company;
 
     /**
      * Ubicación actual de la bicicleta en la ciudad.
@@ -49,7 +49,7 @@ public class ElectricBike
      * Ubicación de la estación intermedia a la que debe ir la bicicleta
      * para recargarse. Puede ser null si no necesita recargar.
      */
-    private Location rechargingLocation;
+    protected Location rechargingLocation;
 
     /**
      * Número de turnos que la bicicleta lleva parada sin desplazarse.
@@ -59,17 +59,17 @@ public class ElectricBike
     /**
      * Capacidad máxima de la batería de la bicicleta, expresada en Wh.
      */
-    private int batteryCapacity;
+    protected int batteryCapacity;
 
     /**
      * Nivel actual de energía de la batería, expresado en Wh.
      */
-    private int batteryLevel;
+    protected int batteryLevel;
 
     /**
      * Cantidad total de Wh que se han cargado en la bicicleta.
      */
-    private int wsCharged;
+    protected int wsCharged;
 
     /**
      * Número total de recargas que ha realizado la bicicleta.
@@ -79,13 +79,13 @@ public class ElectricBike
     /**
      * Coste total de las recargas realizadas por la bicicleta, expresado en euros.
      */
-    private float chargestCost;
+    protected float chargestCost;
 
     /**
      * Colección de docks en los que la bicicleta ha realizado alguna recarga.
      * Mantiene el orden en el que se han añadido.
      */
-    private Set<Dock> docks;
+    protected Set<Dock> docks;
 
     /**
      * Número del turno en el que la bicicleta llega a su destino final.
@@ -260,7 +260,7 @@ public class ElectricBike
      */
     public void setRechargingLocation(Location location)
     {
-    // Se evita asignar una ubicación nula.
+        // Se evita asignar una ubicación nula.
         if (location == null) {
             throw new NullPointerException("El valor no puede ser null");
         }
@@ -460,48 +460,48 @@ public class ElectricBike
      * La batería se carga completamente, se calcula el coste
      * y se vuelve a calcular la ruta.
      */
-public void recharge()
-{
-    // Se obtiene la estación que corresponde a la ubicación de recarga.
-    BikeStation station = company.getBikeStation(rechargingLocation);
+    public void recharge()
+    {
+        // Se obtiene la estación que corresponde a la ubicación de recarga.
+        BikeStation station = company.getBikeStation(rechargingLocation);
 
-    // Se busca un dock libre en la estación.
-    Dock dockLibre = null;
+        // Se busca un dock libre en la estación.
+        Dock dockLibre = null;
 
-    if (station != null) {
-        for (Dock dock : station.getDocks()) {
-            if (dock.isFree()) {
-                dockLibre = dock;
-                break;
+        if (station != null) {
+            for (Dock dock : station.getDocks()) {
+                if (dock.isFree()) {
+                    dockLibre = dock;
+                    break;
+                }
             }
         }
+
+        // Si se encuentra un dock libre, se realiza la recarga.
+        if (dockLibre != null) {
+            int whCargados = batteryCapacity - batteryLevel;
+
+            // Se actualizan los datos de la bicicleta.
+            docks.add(dockLibre);
+            wsCharged = wsCharged + whCargados;
+            incrementCharges();
+
+            // Se realiza la recarga desde el propio dock.
+            float coste = dockLibre.recharge(this, whCargados);
+
+            // Se actualiza el coste de la bicicleta.
+            chargestCost = chargestCost + coste;
+
+            // Se completa la batería.
+            batteryLevel = batteryCapacity;
+
+            // Se libera el dock al terminar la recarga.
+            dockLibre.release();
+
+            // Se calcula de nuevo la ruta con la batería completa.
+            calculateRoute();
+        }
     }
-
-    // Si se encuentra un dock libre, se realiza la recarga.
-    if (dockLibre != null) {
-        int whCargados = batteryCapacity - batteryLevel;
-
-        // Se actualizan los datos de la bicicleta.
-        docks.add(dockLibre);
-        wsCharged = wsCharged + whCargados;
-        incrementCharges();
-
-        // Se realiza la recarga desde el propio dock.
-        float coste = dockLibre.recharge(this, whCargados);
-
-        // Se actualiza el coste de la bicicleta.
-        chargestCost = chargestCost + coste;
-
-        // Se completa la batería.
-        batteryLevel = batteryCapacity;
-
-        // Se libera el dock al terminar la recarga.
-        dockLibre.release();
-
-        // Se calcula de nuevo la ruta con la batería completa.
-        calculateRoute();
-    }
-}
 
     /**
      * Realiza una acción de la bicicleta durante un turno de la simulación.

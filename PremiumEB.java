@@ -1,33 +1,83 @@
-
 /**
- * Write a description of class PremiumEB here.
- * 
- * @author (your name) 
- * @version (a version number or a date)
+ * Representa una bicicleta eléctrica de tipo Premium.
+ *
+ * @author
+ * @version
  */
 public class PremiumEB extends ElectricBike
 {
-    // instance variables - replace the example below with your own
-    private int x;
-
     /**
-     * Constructor for objects of class PremiumEB
+     * Constructor de PremiumEB.
+     *
+     * @param company Compañía a la que pertenece la bicicleta.
+     * @param location Ubicación inicial de la bicicleta.
+     * @param targetLocation Destino de la bicicleta.
+     * @param id Identificador de la bicicleta.
+     * @param batteryCapacity Capacidad máxima de la batería.
      */
     public PremiumEB(EBCompany company, Location location,
-                        Location targetLocation, String id, int batteryCapacity)
+                     Location targetLocation, String id,
+                     int batteryCapacity)
     {
-      super(company,location,targetLocation,id,batteryCapacity)  ;     
+        super(company, location, targetLocation, id, batteryCapacity);
     }
 
     /**
-     * An example of a method - replace this comment with your own
-     * 
-     * @param  y   a sample parameter for a method
-     * @return     the sum of x and y 
+     * Calcula la posición de recarga más conveniente.
+     * Selecciona el UltraFastDock más rápido al que puede llegar.
      */
-    public int sampleMethod(int y)
+    @Override
+    public void calculateRechargingPosition()
     {
-        // put your code here
-        return x + y;
+        // Aquí implementaremos la selección del dock.
+    }
+
+    /**
+     * Realiza la recarga y notifica a la empresa.
+     */
+    @Override
+    public void recharge()
+    {
+        BikeStation station = company.getBikeStation(rechargingLocation);
+
+        // Se busca un dock UltraFastDock libre en la estación.
+        Dock dockLibre = null;
+
+        if (station != null) {
+            for (Dock dock : station.getDocks()) {
+                if (dock.isFree() && dock instanceof UltraFastDock) {
+                    dockLibre = dock;
+                    break;
+                }
+            }
+        }
+
+        // Si se encuentra un dock libre, se realiza la recarga.
+        if (dockLibre != null) {
+            int whCargados = batteryCapacity - batteryLevel;
+
+            // Se actualizan los datos de la bicicleta.
+            docks.add(dockLibre);
+            wsCharged = wsCharged + whCargados;
+            incrementCharges();
+
+            // Se realiza la recarga desde el propio dock.
+            float coste = dockLibre.recharge(this, whCargados);
+
+            // Se actualiza el coste de la bicicleta.
+            chargestCost = chargestCost + coste;
+
+            // Se completa la batería.
+            batteryLevel = batteryCapacity;
+
+            // Se libera el dock al terminar la recarga.
+            dockLibre.release();
+
+            // Se calcula de nuevo la ruta con la batería completa.
+            calculateRoute();
+
+            // Se notifica a la empresa de la recarga.
+            company.notifyRecharge(dockLibre);
+        }
     }
 }

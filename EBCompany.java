@@ -84,7 +84,7 @@ public class EBCompany
     {
         return subscribedBikes.size();
     }
-
+    
     /**
      * Obtiene una BikeStation mediante su identificador único.
      * @param id Identificador de la estación que se quiere buscar.
@@ -105,6 +105,7 @@ public class EBCompany
 
         return resultado;
     }
+    
 
     /**
      * Obtiene el conjunto de estaciones gestionadas por la empresa.
@@ -115,6 +116,30 @@ public class EBCompany
         return stations;
     }
 
+    /**
+     * Devuelve la posición de una estación dentro de la compañía.
+     *
+     * @param station Estación cuya posición queremos conocer.
+     * @return Posición de la estación.
+     */
+     public int getStationPosition(BikeStation station)
+    {
+    int position = 0;
+    boolean found = false;
+
+    for (BikeStation current : stations) {
+        if (!found) {
+            if (current.equals(station)) {
+                found = true;
+            }
+            else {
+                position++;
+            }
+        }
+     }
+
+    return position;
+    }
     /**
      * Obtiene una BikeStation mediante su ubicación.
      * @param location Ubicación de la estación que se quiere buscar.
@@ -174,6 +199,15 @@ public class EBCompany
         subscribedBikes.clear();
         stations.clear();
     }
+    /**
+     * Notifica que se ha producido una recarga en un dock.
+     * @param dock Dock en el que se ha realizado la recarga.
+     */
+     public void notifyRecharge(Dock dock)
+    {
+    System.out.println("Se ha realizado una recarga en el dock "
+        + dock.getIdDock());
+    }  
 
     // ==================================================
     // EQUALS Y HASHCODE
