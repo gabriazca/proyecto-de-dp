@@ -22,8 +22,22 @@ public class UrbanDockComparator implements Comparator<Dock>
     {
         int resultado;
 
-        resultado = Float.compare(dock1.getChargingFee(),
-                                  dock2.getChargingFee());
+       // Se obtiene la tarifa efectiva del primer dock.
+     float coste1 = dock1.getChargingFee();
+
+      if (dock1 instanceof SolarDock) {
+    coste1 = coste1 * 0.90f;
+    }
+
+       // Se obtiene la tarifa efectiva del segundo dock.
+       float coste2 = dock2.getChargingFee();
+
+      if (dock2 instanceof SolarDock) {
+       coste2 = coste2 * 0.90f;
+    }  
+  
+    // Se comparan las tarifas efectivas, de menor a mayor.
+     resultado = Float.compare(coste1, coste2);
 
         if (resultado == 0) {
             EBCompany company = dock1.getCompany();

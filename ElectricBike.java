@@ -19,7 +19,7 @@ public class ElectricBike
     /**
      * Energía consumida por la bicicleta en cada paso de movimiento (Wh).
      */
-    private static final int MOVING_COST = 5;
+    protected static final int MOVING_COST = 5;
 
     // ==================================================
     // ATRIBUTOS
@@ -28,7 +28,7 @@ public class ElectricBike
     /**
      * Identificador único de la bicicleta eléctrica, compuesto por 6 caracteres.
      */
-    private String idBike;
+    protected String idBike;
 
     /**
      * Empresa a la que está suscrita la bicicleta eléctrica.
@@ -38,12 +38,12 @@ public class ElectricBike
     /**
      * Ubicación actual de la bicicleta en la ciudad.
      */
-    private Location location;
+    protected Location location;
 
     /**
      * Ubicación de destino a la que debe desplazarse la bicicleta.
      */
-    private Location targetLocation;
+    protected Location targetLocation;
 
     /**
      * Ubicación de la estación intermedia a la que debe ir la bicicleta
@@ -91,7 +91,7 @@ public class ElectricBike
      * Número del turno en el que la bicicleta llega a su destino final.
      * Tiene el valor -1 si todavía no ha llegado.
      */
-    private int arrivingStep;
+    protected int arrivingStep;
 
     // ==================================================
     // CONSTRUCTOR
