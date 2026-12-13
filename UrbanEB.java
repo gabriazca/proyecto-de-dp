@@ -1,5 +1,7 @@
+
 /**
  * Representa una bicicleta eléctrica de tipo Urban.
+ * Puede recargar en docks StandardDock y SolarDock.
  *
  * @author
  * @version
@@ -23,8 +25,8 @@ public class UrbanEB extends ElectricBike
     }
 
     /**
-     * Calcula la posición de recarga más conveniente.
-     * Selecciona el dock más barato al que puede llegar.
+     * Selecciona el dock StandardDock o SolarDock más barato
+     * al que puede llegar.
      */
     @Override
     public void calculateRechargingPosition()

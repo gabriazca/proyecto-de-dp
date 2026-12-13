@@ -1,5 +1,7 @@
+
 /**
  * Representa una bicicleta eléctrica de tipo Premium.
+ * Solo puede recargar en docks UltraFastDock.
  *
  * @author
  * @version

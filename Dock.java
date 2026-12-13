@@ -157,6 +157,14 @@ public abstract class Dock
         int recargas = bikesRecharged.size();
         return recargas;
     }
+    /**
+     * Devuelve la empresa a la que pertenece el dock.
+    * @return La empresa del dock.
+    */
+    public EBCompany getCompany()
+    {
+    return company;
+    }
 
     // ==================================================
     // MÉTODOS

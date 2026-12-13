@@ -1,7 +1,8 @@
+
 /**
  * Representa una bicicleta eléctrica de tipo Priority.
- * Puede realizar hasta dos saltos por turno y solo puede
- * recargar en docks PriorityDock.
+ * Puede desplazarse hasta dos localizaciones por turno
+ * y solo puede recargar en docks PriorityDock.
  */
 public class PriorityEB extends ElectricBike
 {
@@ -22,7 +23,8 @@ public class PriorityEB extends ElectricBike
     }
 
     /**
-     * Calcula la posición de recarga más conveniente.
+     * Selecciona el PriorityDock más cercano al destino final
+     * al que puede llegar.
      */
     @Override
     public void calculateRechargingPosition()
@@ -31,8 +33,8 @@ public class PriorityEB extends ElectricBike
     }
 
     /**
-     * Realiza la recarga en un PriorityDock.
-     * No notifica a la empresa de la recarga.
+     * Realiza la recarga utilizando únicamente PriorityDock.
+     * No notifica a la empresa.
      */
     @Override
     public void recharge()
@@ -78,8 +80,8 @@ public class PriorityEB extends ElectricBike
     }
 
     /**
-     * Realiza el movimiento de la bicicleta según las reglas
-     * específicas de PriorityEB.
+     * Gestiona el desplazamiento de hasta dos localizaciones
+     * por turno.
      *
      * @param step turno actual de la simulación
      */
@@ -90,11 +92,11 @@ public class PriorityEB extends ElectricBike
     }
 
     /**
-     * Reduce el nivel de batería según el movimiento realizado.
+     * Reduce el nivel de batería según los saltos realizados.
      */
     @Override
     public void reduceBatteryLevel()
     {
-        // Aquí implementaremos el consumo de batería de PriorityEB.
+        // Aquí implementaremos el consumo especial de batería.
     }
 }

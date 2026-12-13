@@ -1,3 +1,4 @@
+
 /**
  * Representa una bicicleta eléctrica de tipo Common.
  * Solo puede recargar en docks StandardDock.
