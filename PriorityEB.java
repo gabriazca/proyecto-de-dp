@@ -33,6 +33,7 @@ public class PriorityEB extends ElectricBike
     }
 
     /**
+<<<<<<< HEAD
      * Realiza la recarga utilizando únicamente PriorityDock.
      * No notifica a la empresa.
      */
@@ -98,5 +99,33 @@ public class PriorityEB extends ElectricBike
     public void reduceBatteryLevel()
     {
         // Aquí implementaremos el consumo especial de batería.
+=======
+     * Gestiona el desplazamiento de hasta dos localizaciones
+     * por turno.
+     */
+    @Override
+    public void act(int step)
+    {
+        // Aquí implementaremos el desplazamiento especial.
+    }
+
+    /**
+     * Reduce el nivel de batería según los saltos realizados.
+     */
+    @Override
+    public void reduceBatteryLevel()
+    {
+        // Aquí implementaremos el consumo especial de batería.
+    }
+
+    /**
+     * Realiza la recarga utilizando únicamente PriorityDock.
+     * No notifica a la empresa.
+     */
+    @Override
+    public void recharge()
+    {
+        // Aquí implementaremos la recarga.
+>>>>>>> 993b18e944c81260089cf6fcb9011bee1d24cfe0
     }
 }
