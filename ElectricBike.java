@@ -54,7 +54,7 @@ public class ElectricBike
     /**
      * Número de turnos que la bicicleta lleva parada sin desplazarse.
      */
-    private int idleCount;
+    protected int idleCount;
 
     /**
      * Capacidad máxima de la batería de la bicicleta, expresada en Wh.
@@ -74,7 +74,7 @@ public class ElectricBike
     /**
      * Número total de recargas que ha realizado la bicicleta.
      */
-    private int chargesCount;
+    protected int chargesCount;
 
     /**
      * Coste total de las recargas realizadas por la bicicleta, expresado en euros.
@@ -542,8 +542,11 @@ public class ElectricBike
             }
             // Si llega a la estación, intenta recargar.
             else if (rechargingLocation != null &&
-                     location.equals(rechargingLocation)) {
+                     location.equals(rechargingLocation)) {        
                 recharge();
+            }
+            else {
+                reduceBatteryLevel();
             }
         }
     }
