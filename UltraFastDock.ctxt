@@ -1,0 +1,14 @@
+#BlueJ class context
+#Mon Dec 14 16:21:57 CET 2026
+comment0.target=UltraFastDock
+comment0.text=\r\n Modela un dock de carga ultrarr\u00E1pida que permite cargar\r\n bicicletas el\u00E9ctricas de tipo PremiumEB y aplica\r\n un recargo del 10% en el coste de la recarga.\r\n\r\n @author Gabriel Marcos de Azc\u00E1rate y Carlos de la Osa Garc\u00EDa\r\n @version 2026.12.08\r\n
+comment1.params=id speed fee company
+comment1.target=UltraFastDock(java.lang.String, int, float, EBCompany)
+comment1.text=\r\n Constructor de los objetos de la clase UltraFastDock.\r\n\r\n @param id identificador del dock.\r\n @param speed velocidad de carga del dock.\r\n @param fee tarifa de carga del dock.\r\n @param company compa\u00F1\u00EDa a la que pertenece el dock.\r\n
+comment2.params=eb
+comment2.target=boolean isCompatible(ElectricBike)
+comment2.text=\r\n Comprueba si una bicicleta el\u00E9ctrica es compatible\r\n con este dock.\r\n\r\n @param eb bicicleta el\u00E9ctrica que se quiere cargar.\r\n @return true si es PremiumEB y false en caso contrario.\r\n @throws NullPointerException si la bicicleta es null.\r\n
+comment3.params=wh
+comment3.target=float calculateChargingCost(int)
+comment3.text=\r\n Calcula el precio de la recarga aplicando\r\n un recargo del 10%.\r\n\r\n @param wh cantidad de energ\u00EDa que se va a cargar.\r\n @return precio total de la recarga con recargo.\r\n
+numComments=4

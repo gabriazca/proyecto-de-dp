@@ -1,0 +1,32 @@
+#BlueJ class context
+#Tue Dec 08 11:19:35 CET 2026
+comment0.target=EBikeDemo
+comment0.text=\r\n Proporciona un entorno de demostraci\u00F3n y simulaci\u00F3n de bicicletas\r\n el\u00E9ctricas y estaciones de recarga.\r\n Permite crear los elementos de la simulaci\u00F3n, ejecutar los turnos\r\n y mostrar la informaci\u00F3n inicial y final.\r\n\r\n @author DP Classes\r\n @version 2026\r\n
+comment1.target=EBikeDemo()
+comment1.text=\r\n Construye el entorno de demostraci\u00F3n.\r\n Inicializa la empresa y las listas de bicicletas y estaciones.\r\n Finalmente, prepara la simulaci\u00F3n mediante el m\u00E9todo reset().\r\n
+comment10.target=void showInitialInfo()
+comment10.text=\r\n Muestra la informaci\u00F3n inicial de la simulaci\u00F3n.\r\n Presenta los datos de la empresa, las bicicletas, las estaciones\r\n y los docks antes de comenzar la ejecuci\u00F3n.\r\n
+comment11.target=void showFinalInfo()
+comment11.text=\r\n Muestra la informaci\u00F3n final de la simulaci\u00F3n.\r\n Presenta las bicicletas ordenadas por su turno de llegada y los docks\r\n utilizados por cada una. Tambi\u00E9n muestra las estaciones ordenadas\r\n seg\u00FAn el n\u00FAmero de bicicletas recargadas y la informaci\u00F3n de sus docks.\r\n
+comment12.params=args
+comment12.target=void main(java.lang.String[])
+comment12.text=\r\n M\u00E9todo principal que inicia la ejecuci\u00F3n del programa.\r\n Crea el entorno de demostraci\u00F3n y pone en marcha la simulaci\u00F3n.\r\n\r\n @param args Argumentos que se pueden recibir desde la l\u00EDnea de comandos.\r\n
+comment2.target=void run()
+comment2.text=\r\n Ejecuta la simulaci\u00F3n durante el n\u00FAmero m\u00E1ximo de turnos establecido.\r\n En cada turno, todas las bicicletas realizan su acci\u00F3n correspondiente.\r\n Al finalizar, muestra la informaci\u00F3n final de la simulaci\u00F3n.\r\n
+comment3.params=step
+comment3.target=void step(int)
+comment3.text=\r\n Ejecuta un turno de la simulaci\u00F3n para todas las bicicletas.\r\n Comprueba si cada bicicleta ha realizado una recarga o ha llegado\r\n a su destino y muestra su estado actualizado.\r\n\r\n @param step N\u00FAmero del turno actual de la simulaci\u00F3n.\r\n
+comment4.params=eb
+comment4.target=Dock getLastDock(ElectricBike)
+comment4.text=\r\n Obtiene el \u00FAltimo dock utilizado por una bicicleta para recargar.\r\n\r\n @param eb Bicicleta de la que se quiere obtener el \u00FAltimo dock utilizado.\r\n @return \u00DAltimo dock utilizado por la bicicleta o null si no ha recargado.\r\n
+comment5.target=void reset()
+comment5.text=\r\n Reinicia la simulaci\u00F3n y prepara de nuevo todos sus elementos.\r\n Limpia las listas, reinicia la empresa, crea las bicicletas,\r\n las estaciones y los docks, y configura las rutas iniciales.\r\n Finalmente, muestra la informaci\u00F3n de partida.\r\n
+comment6.target=void createElectricBikes()
+comment6.text=\r\n Crea las bicicletas el\u00E9ctricas que participar\u00E1n en la simulaci\u00F3n.\r\n Establece sus posiciones iniciales, destinos, identificadores\r\n y capacidades de bater\u00EDa seg\u00FAn el tipo de demostraci\u00F3n seleccionado.\r\n
+comment7.target=void createStations()
+comment7.text=\r\n Crea las estaciones de bicicletas y establece sus ubicaciones\r\n en el mapa seg\u00FAn el escenario de demostraci\u00F3n seleccionado.\r\n
+comment8.target=void createDocks()
+comment8.text=\r\n Crea los docks correspondientes a cada estaci\u00F3n.\r\n Asigna a cada dock un identificador, una velocidad de carga\r\n y una tarifa de recarga.\r\n
+comment9.target=void configureRoutes()
+comment9.text=\r\n Calcula y configura la ruta inicial de cada bicicleta.\r\n Cada bicicleta determina si puede llegar directamente a su destino\r\n o si necesita realizar una parada en una estaci\u00F3n de recarga.\r\n
+numComments=13

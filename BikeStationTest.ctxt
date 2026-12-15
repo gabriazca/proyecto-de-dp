@@ -1,0 +1,11 @@
+#BlueJ class context
+#Tue Dec 08 11:19:35 CET 2026
+comment0.target=BikeStationTest
+comment0.text=\r\n Pruebas unitarias de la clase BikeStation.\r\n\r\n @author DP Classes\r\n @version 2026\r\n
+comment1.target=void setUp()
+comment1.text=\r\n Prepara la estaci\u00F3n y los docks antes de cada prueba.\r\n
+comment2.target=void testAddDock()
+comment2.text=\r\n Comprueba que se pueden a\u00F1adir docks correctamente\r\n y que quedan almacenados en la estaci\u00F3n.\r\n
+comment3.target=void testAddNullDock()
+comment3.text=\r\n Comprueba que no se puede a\u00F1adir un dock nulo.\r\n
+numComments=4

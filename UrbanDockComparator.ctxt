@@ -1,0 +1,8 @@
+#BlueJ class context
+#Mon Dec 14 16:21:57 CET 2026
+comment0.target=UrbanDockComparator
+comment0.text=\r\n Compara dos docks seg\u00FAn su coste de carga,\r\n en orden ascendente.\r\n En caso de empate, utiliza el orden de las estaciones\r\n y de los docks.\r\n @author DP Clasess\r\n @version 2026.12.13\r\n
+comment1.params=dock1 dock2
+comment1.target=int compare(Dock, Dock)
+comment1.text=\r\n Compara dos docks seg\u00FAn su coste de carga.\r\n @param dock1 El primer dock.\r\n @param dock2 El segundo dock.\r\n @return El resultado de la comparaci\u00F3n.\r\n
+numComments=2

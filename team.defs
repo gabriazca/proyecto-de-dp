@@ -1,0 +1,18 @@
+#Wed Dec 09 10:59:21 CET 2026
+bluej.teamsettings.git.branch=
+bluej.teamsettings.git.protocol=https
+bluej.teamsettings.git.repositoryPrefix=/gabriazca/proyecto-de-dp.git
+bluej.teamsettings.git.server=github.com
+bluej.teamsettings.ignore1=.*\\.class
+bluej.teamsettings.ignore2=bluej\\.pkh
+bluej.teamsettings.ignore3=team\\.defs
+bluej.teamsettings.ignore4=.*\\.ctxt
+bluej.teamsettings.ignore5=.*\\~
+bluej.teamsettings.ignore6=.*\\\#
+bluej.teamsettings.ignore7=.*\\\#backup
+bluej.teamsettings.ignore8=\\.DS_Store
+bluej.teamsettings.savedpwd=lH3gFgxO28PKlCerHESQkHG9zcrli3e3C6EQbZvkdwxVkzOWWuKehPuRUFsUia10
+bluej.teamsettings.user=gabriazca
+bluej.teamsettings.vcs=git
+bluej.teamsettings.yourEmail=gmarcosd@alumnos.unex.es
+bluej.teamsettings.yourName=Gabriel

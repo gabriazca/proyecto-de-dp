@@ -1,0 +1,9 @@
+#BlueJ class context
+#Tue Dec 08 11:09:55 CET 2026
+comment0.target=DockTest
+comment0.text=\r\n Pruebas unitarias de la clase Dock.\r\n\r\n @author DP Classes\r\n @version 2026\r\n
+comment1.target=void setUp()
+comment1.text=\r\n Prepara la empresa, la bicicleta y el dock\r\n antes de ejecutar cada prueba.\r\n
+comment2.target=void testRecharge()
+comment2.text=\r\n Comprueba que una recarga actualiza correctamente\r\n el coste, registra la bicicleta y ocupa el dock.\r\n
+numComments=3

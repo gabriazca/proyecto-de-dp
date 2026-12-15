@@ -1,0 +1,15 @@
+#BlueJ class context
+#Tue Dec 08 11:19:35 CET 2026
+comment0.target=ElectricBikeTest
+comment0.text=\r\n Pruebas unitarias de la clase ElectricBike.\r\n\r\n @author DP Classes\r\n @version 2026\r\n
+comment1.target=void setUp()
+comment1.text=\r\n Prepara los objetos necesarios antes de cada prueba.\r\n
+comment2.target=void testCreation()
+comment2.text=\r\n Comprueba que una bicicleta se crea correctamente.\r\n
+comment3.target=void testEnoughBattery()
+comment3.text=\r\n Comprueba si la bicicleta tiene bater\u00EDa suficiente\r\n para llegar a su destino.\r\n
+comment4.target=void testCalculateRoute()
+comment4.text=\r\n Comprueba que se calcula correctamente la ruta\r\n cuando necesita realizar una recarga.\r\n
+comment5.target=void testRecharge()
+comment5.text=\r\n Comprueba que la bicicleta se recarga correctamente\r\n y que se actualizan sus datos y los del dock.\r\n
+numComments=6

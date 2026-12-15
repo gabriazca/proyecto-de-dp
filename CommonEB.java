@@ -1,3 +1,4 @@
+
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -174,8 +175,8 @@ public class CommonEB extends ElectricBike
             // Se calcula de nuevo la ruta con la batería completa.
             calculateRoute();
 
-            // Se notifica a la empresa de la recarga.
-            company.notifyRecharge(dockLibre);
+            // Se notifica a la empresa indicando el dock y la bicicleta.
+            company.notifyRecharge(dockLibre, this);
         }
     }
 }

@@ -1,0 +1,25 @@
+#BlueJ class context
+#Fri Dec 04 15:52:38 CET 2026
+comment0.target=Location
+comment0.text=\r\n Modela una ubicaci\u00F3n en una ciudad formada por una cuadr\u00EDcula\r\n bidimensional mediante coordenadas (x, y).\r\n @author Gabriel Marcos de Azc\u00E1rate y Carlos de la Osa Garc\u00EDa\r\n @author Clases DP\r\n @version 2026.10.13\r\n
+comment1.params=x y
+comment1.target=Location(int, int)
+comment1.text=\r\n Modela una ubicaci\u00F3n en la ciudad.\r\n @param x Coordenada x. Debe ser no negativa.\r\n @param y Coordenada y. Debe ser no negativa.\r\n @throws IllegalArgumentException Si una coordenada es negativa.\r\n
+comment2.target=int getX()
+comment2.text=\r\n @return La coordenada x.\r\n
+comment3.target=int getY()
+comment3.text=\r\n @return La coordenada y.\r\n
+comment4.params=destino
+comment4.target=Location siguienteUbicacion(Location)
+comment4.text=\r\n Genera la siguiente ubicaci\u00F3n a visitar en l\u00EDnea recta\r\n hacia el destino.\r\n @param destino La ubicaci\u00F3n a la que queremos llegar.\r\n @return La siguiente ubicaci\u00F3n, un paso m\u00E1s cerca del destino.\r\n Devuelve el destino si ya estamos en \u00E9l.\r\n @throws NullPointerException Si la localizaci\u00F3n de destino es null.\r\n
+comment5.params=destino
+comment5.target=int distancia(Location)
+comment5.text=\r\n Determina el n\u00FAmero de movimientos necesarios para llegar\r\n desde esta ubicaci\u00F3n hasta el destino, utilizando la\r\n distancia de Chebyshev.\r\n (El m\u00E1ximo de las diferencias absolutas de las coordenadas).\r\n @param destino La ubicaci\u00F3n de destino.\r\n @return El n\u00FAmero de pasos necesarios.\r\n @throws NullPointerException Si la localizaci\u00F3n de destino es null.\r\n
+comment6.params=otro
+comment6.target=boolean equals(java.lang.Object)
+comment6.text=\r\n Implementa la igualdad entre ubicaciones.\r\n @param otro El objeto con el que se compara.\r\n @return true si el otro objeto es una ubicaci\u00F3n y tiene\r\n las mismas coordenadas x e y; false en caso contrario.\r\n
+comment7.target=int hashCode()
+comment7.text=\r\n Genera un c\u00F3digo hash para la ubicaci\u00F3n.\r\n Utiliza los 16 bits superiores para el valor de y\r\n y los 16 bits inferiores para el valor de x.\r\n\r\n @return El c\u00F3digo hash de la ubicaci\u00F3n.\r\n
+comment8.target=java.lang.String toString()
+comment8.text=\r\n @return Una representaci\u00F3n de la ubicaci\u00F3n con el formato "x-y".\r\n
+numComments=9

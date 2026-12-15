@@ -1,0 +1,8 @@
+#BlueJ class context
+#Mon Dec 14 16:21:57 CET 2026
+comment0.target=DockIdComparator
+comment0.text=\r\n Compara dos docks seg\u00FAn su identificador,\r\n en orden creciente.\r\n\r\n @author\r\n @version\r\n
+comment1.params=dock1 dock2
+comment1.target=int compare(Dock, Dock)
+comment1.text=\r\n Compara los identificadores de dos docks.\r\n\r\n @param dock1 primer dock\r\n @param dock2 segundo dock\r\n @return resultado de la comparaci\u00F3n\r\n
+numComments=2

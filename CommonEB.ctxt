@@ -1,0 +1,12 @@
+#BlueJ class context
+#Mon Dec 14 16:21:57 CET 2026
+comment0.target=CommonEB
+comment0.text=\r\n Representa una bicicleta el\u00E9ctrica de tipo Common.\r\n Solo puede recargar en docks StandardDock.\r\n\r\n @author\r\n @version\r\n
+comment1.params=company location targetLocation id batteryCapacity
+comment1.target=CommonEB(EBCompany, Location, Location, java.lang.String, int)
+comment1.text=\r\n Constructor de CommonEB.\r\n\r\n @param company empresa a la que pertenece la bicicleta\r\n @param location localizaci\u00F3n inicial\r\n @param targetLocation localizaci\u00F3n de destino\r\n @param id identificador de la bicicleta\r\n @param batteryCapacity capacidad de la bater\u00EDa\r\n
+comment2.target=void calculateRechargingPosition()
+comment2.text=\r\n Calcula la posici\u00F3n de recarga m\u00E1s conveniente.\r\n Selecciona un StandardDock libre al que pueda llegar.\r\n
+comment3.target=void recharge()
+comment3.text=\r\n Realiza la recarga y notifica a la empresa.\r\n
+numComments=4

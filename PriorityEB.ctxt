@@ -1,0 +1,15 @@
+#BlueJ class context
+#Mon Dec 14 16:21:57 CET 2026
+comment0.target=PriorityEB
+comment0.text=\r\n Representa una bicicleta el\u00E9ctrica de tipo Priority.\r\n Puede desplazarse hasta dos localizaciones por turno\r\n y solo puede recargar en docks PriorityDock.\r\n
+comment1.params=company location targetLocation id batteryCapacity
+comment1.target=PriorityEB(EBCompany, Location, Location, java.lang.String, int)
+comment1.text=\r\n Constructor de PriorityEB.\r\n\r\n @param company empresa a la que pertenece la bicicleta\r\n @param location localizaci\u00F3n inicial\r\n @param targetLocation localizaci\u00F3n de destino\r\n @param id identificador de la bicicleta\r\n @param batteryCapacity capacidad de la bater\u00EDa\r\n
+comment2.target=void calculateRechargingPosition()
+comment2.text=\r\n Selecciona el PriorityDock m\u00E1s cercano al destino final\r\n al que puede llegar.\r\n
+comment3.target=void recharge()
+comment3.text=\r\n Realiza la recarga utilizando \u00FAnicamente PriorityDock.\r\n No notifica a la empresa.\r\n
+comment4.params=step
+comment4.target=void act(int)
+comment4.text=\r\n Gestiona el desplazamiento de hasta dos localizaciones\r\n por turno.\r\n\r\n @param step turno actual de la simulaci\u00F3n\r\n
+numComments=5

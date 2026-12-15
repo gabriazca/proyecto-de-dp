@@ -1,0 +1,8 @@
+#BlueJ class context
+#Mon Dec 14 16:21:57 CET 2026
+comment0.target=ComparatorBikeStationId
+comment0.text=\r\n Compara dos estaciones de bicicletas seg\u00FAn su identificador,\r\n en orden ascendente.\r\n @author DP Clasess\r\n @version 2026.10.13\r\n
+comment1.params=bs1 bs2
+comment1.target=int compare(BikeStation, BikeStation)
+comment1.text=\r\n Compara dos estaciones seg\u00FAn sus identificadores.\r\n @param bs1 La primera estaci\u00F3n que se va a comparar.\r\n @param bs2 La segunda estaci\u00F3n que se va a comparar.\r\n @return Un n\u00FAmero negativo, cero o positivo seg\u00FAn el orden\r\n de sus identificadores.\r\n
+numComments=2

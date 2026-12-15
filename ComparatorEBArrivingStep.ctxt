@@ -1,0 +1,8 @@
+#BlueJ class context
+#Mon Dec 14 16:21:57 CET 2026
+comment0.target=ComparatorEBArrivingStep
+comment0.text=\r\n Compara dos objetos {@link ElectricBike} seg\u00FAn el turno\r\n en el que han llegado a su destino, en orden ascendente.\r\n @author DP Clasess\r\n @version 2026.10.13\r\n
+comment1.params=eb1 eb2
+comment1.target=int compare(ElectricBike, ElectricBike)
+comment1.text=\r\n Compara dos bicicletas el\u00E9ctricas seg\u00FAn su turno de llegada.\r\n @param eb1 La primera bicicleta que se va a comparar.\r\n @param eb2 La segunda bicicleta que se va a comparar.\r\n @return Un n\u00FAmero negativo, cero o positivo seg\u00FAn el orden\r\n de sus turnos de llegada.\r\n
+numComments=2

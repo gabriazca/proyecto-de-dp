@@ -1,0 +1,12 @@
+#BlueJ class context
+#Mon Dec 14 16:21:57 CET 2026
+comment0.target=UrbanEB
+comment0.text=\r\n Representa una bicicleta el\u00E9ctrica de tipo Urban.\r\n Puede recargar en docks StandardDock y SolarDock.\r\n\r\n @author\r\n @version\r\n
+comment1.params=company location targetLocation id batteryCapacity
+comment1.target=UrbanEB(EBCompany, Location, Location, java.lang.String, int)
+comment1.text=\r\n Constructor de UrbanEB.\r\n\r\n @param company Compa\u00F1\u00EDa a la que pertenece la bicicleta.\r\n @param location Ubicaci\u00F3n inicial de la bicicleta.\r\n @param targetLocation Destino de la bicicleta.\r\n @param id Identificador de la bicicleta.\r\n @param batteryCapacity Capacidad m\u00E1xima de la bater\u00EDa.\r\n
+comment2.target=void calculateRechargingPosition()
+comment2.text=\r\n Selecciona el dock StandardDock o SolarDock m\u00E1s barato\r\n al que puede llegar.\r\n
+comment3.target=void recharge()
+comment3.text=\r\n Realiza la recarga y notifica a la empresa.\r\n
+numComments=4

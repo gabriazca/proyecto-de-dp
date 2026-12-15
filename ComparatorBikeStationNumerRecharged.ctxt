@@ -1,0 +1,8 @@
+#BlueJ class context
+#Mon Dec 14 16:21:57 CET 2026
+comment0.target=ComparatorBikeStationNumerRecharged
+comment0.text=\r\n Compara dos estaciones de bicicletas seg\u00FAn el n\u00FAmero de bicicletas\r\n el\u00E9ctricas que han recargado, en orden descendente.\r\n Si tienen el mismo n\u00FAmero, las ordena por su identificador.\r\n @author DP Clasess\r\n @version 2026.10.13\r\n
+comment1.params=bs1 bs2
+comment1.target=int compare(BikeStation, BikeStation)
+comment1.text=\r\n Compara dos estaciones seg\u00FAn el n\u00FAmero de bicicletas recargadas.\r\n @param bs1 La primera estaci\u00F3n que se va a comparar.\r\n @param bs2 La segunda estaci\u00F3n que se va a comparar.\r\n @return Un n\u00FAmero negativo, cero o positivo seg\u00FAn el orden.\r\n
+numComments=2

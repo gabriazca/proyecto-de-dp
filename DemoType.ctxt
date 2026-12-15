@@ -1,0 +1,16 @@
+#BlueJ class context
+#Fri Dec 04 15:52:36 CET 2026
+comment0.target=DemoType
+comment0.text=\r\n Enumeraci\u00F3n que define los tipos de escenarios de demostraci\u00F3n\r\n preconfigurados para la simulaci\u00F3n. Cada tipo especifica el n\u00FAmero\r\n de bicicletas, estaciones y docks que se crear\u00E1n.\r\n @author Gabriel Marcos de Azc\u00E1rate y Carlos de la Osa Garc\u00EDa\r\n @author Clases de DP\r\n @version 2025.20.10\r\n
+comment1.params=name numBikesToCreate numStationsToCreate numDocksToCreate
+comment1.target=DemoType(java.lang.String, int, int, int)
+comment1.text=\r\n Constructor de los tipos de demostraci\u00F3n.\r\n @param name Nombre descriptivo.\r\n @param numBikesToCreate N\u00FAmero de bicicletas.\r\n @param numStationsToCreate N\u00FAmero de estaciones.\r\n @param numDocksToCreate N\u00FAmero de docks por estaci\u00F3n.\r\n
+comment2.target=java.lang.String getName()
+comment2.text=\r\n @return El nombre descriptivo de la demostraci\u00F3n.\r\n
+comment3.target=int getNumBikesToCreate()
+comment3.text=\r\n @return El n\u00FAmero de bicicletas que se crear\u00E1n en este escenario.\r\n
+comment4.target=int getNumStationsToCreate()
+comment4.text=\r\n @return El n\u00FAmero de estaciones que se crear\u00E1n en este escenario.\r\n
+comment5.target=int getNumDocksToCreate()
+comment5.text=\r\n @return El n\u00FAmero de docks que se crear\u00E1n en cada estaci\u00F3n.\r\n
+numComments=6
