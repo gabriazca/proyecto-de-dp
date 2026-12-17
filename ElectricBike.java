@@ -24,6 +24,7 @@ public class ElectricBike
     // ==================================================
     // ATRIBUTOS
     // ==================================================
+    private RechargingStrategy rechargingStrategy;
 
     /**
      * Identificador único de la bicicleta eléctrica, compuesto por 6 caracteres.
@@ -291,13 +292,23 @@ public class ElectricBike
      */
     public void setTargetLocation(Location location)
     {
-        // Se comprueba que el nuevo destino sea válido.
-        if (location == null) {
-            throw new NullPointerException("El valor no puede ser null");
-        }
 
         targetLocation = location;
     }
+    /**
+    * Asigna la estrategia de recarga de la bicicleta.
+    *
+    * @param rechargingStrategy estrategia que utilizará la bicicleta
+    */
+    public void setRechargingStrategy(RechargingStrategy rechargingStrategy)
+    {
+    if (rechargingStrategy == null) {
+        throw new IllegalArgumentException(
+            "La estrategia de recarga no puede ser null.");
+    }
+
+    this.rechargingStrategy = rechargingStrategy;
+   }
 
     // ==================================================
     // MÉTODOS
@@ -391,53 +402,15 @@ public class ElectricBike
      * la bicicleta para recargarse si no puede llegar a su destino.
      * Establece rechargingLocation con la ubicación de la estación elegida.
      */
-    public void calculateRechargingPosition()
-    {
-        int menorDistancia = Integer.MAX_VALUE;
-        Location estacionActual = null;
-
-        rechargingLocation = null;
-
-        if (!enoughBattery()) {
-
-            Iterator<BikeStation> it = company.getStations().iterator();
-
-            while (it.hasNext()) {
-                BikeStation station = it.next();
-
-                int distanciaActual =
-                    location.distancia(station.getLocation());
-
-                int energiaNecesaria = distanciaActual * MOVING_COST;
-
-                // Se guarda la estación en la que está la bicicleta.
-                if (location.equals(station.getLocation())) {
-                    estacionActual = station.getLocation();
-                }
-
-                // No se elige la estación actual como primera parada.
-                if (!location.equals(station.getLocation()) &&
-                    batteryLevel >= energiaNecesaria) {
-
-                    int distanciaLlegada =
-                        station.getLocation().distancia(targetLocation);
-
-                    int distanciaTotal =
-                        distanciaActual + distanciaLlegada;
-
-                    if (distanciaTotal < menorDistancia) {
-                        menorDistancia = distanciaTotal;
-                        rechargingLocation = station.getLocation();
-                    }
-                }
-            }
-
-            // Si no puede llegar a otra estación, permanece en la actual.
-            if (rechargingLocation == null && estacionActual != null) {
-                rechargingLocation = estacionActual;
-            }
-        }
+   public void calculateRechargingPosition()
+{
+    if (rechargingStrategy == null) {
+        throw new IllegalStateException(
+            "La bicicleta no tiene una estrategia de recarga asignada.");
     }
+
+    rechargingStrategy.calculateRechargingPosition(this);
+}
 
     /**
      * Calcula la ruta óptima para la bicicleta.
