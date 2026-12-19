@@ -1,0 +1,8 @@
+#BlueJ class context
+#Sat Dec 19 12:51:48 CET 2026
+comment0.target=RechargingStrategy
+comment0.text=\r\n Define la estrategia para seleccionar\r\n la ubicaci\u00F3n de recarga de una bicicleta.\r\n\r\n @author\r\n @version\r\n
+comment1.params=eb
+comment1.target=void calculateRechargingPosition(ElectricBike)
+comment1.text=\r\n Calcula la ubicaci\u00F3n de recarga m\u00E1s conveniente.\r\n\r\n @param eb bicicleta el\u00E9ctrica que necesita recargar\r\n
+numComments=2

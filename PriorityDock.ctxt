@@ -1,5 +1,5 @@
 #BlueJ class context
-#Mon Dec 14 16:21:57 CET 2026
+#Sat Dec 19 11:32:17 CET 2026
 comment0.target=PriorityDock
 comment0.text=\r\n Modela un dock prioritario que permite cargar \u00FAnicamente\r\n bicicletas el\u00E9ctricas de tipo PriorityEB.\r\n\r\n @author Gabriel Marcos de Azc\u00E1rate y Carlos de la Osa Garc\u00EDa\r\n @version 2026.12.08\r\n
 comment1.params=id speed fee company
