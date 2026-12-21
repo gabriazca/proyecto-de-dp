@@ -1,0 +1,11 @@
+#BlueJ class context
+#Mon Dec 21 11:45:08 CET 2026
+comment0.target=RechargingSupport
+comment1.target=RechargingSupport()
+comment2.params=bike
+comment2.target=Location findCurrentStation(ElectricBike)
+comment3.params=bike
+comment3.target=java.util.List findReachableDocks(ElectricBike)
+comment4.params=bike dock
+comment4.target=Location findStationLocation(ElectricBike, Dock)
+numComments=5

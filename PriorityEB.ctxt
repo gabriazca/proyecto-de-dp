@@ -1,13 +1,28 @@
 #BlueJ class context
-#Sat Dec 19 11:32:17 CET 2026
+#Mon Dec 21 11:45:08 CET 2026
 comment0.target=PriorityEB
-comment0.text=\r\n Representa una bicicleta el\u00E9ctrica de tipo Priority.\r\n Puede desplazarse hasta dos localizaciones por turno\r\n y solo puede recargar en docks PriorityDock.\r\n
+comment0.text=\r\n Representa una bicicleta el\u00E9ctrica de tipo Priority.\r\n Puede desplazarse hasta dos localizaciones por turno\r\n y solo puede recargar en docks PriorityDock.\r\n\r\n @author Gabriel Marcos de Azc\u00E1rate y Carlos de la Osa Garc\u00EDa\r\n @version 2026\r\n
 comment1.params=company location targetLocation id batteryCapacity
 comment1.target=PriorityEB(EBCompany, Location, Location, java.lang.String, int)
 comment1.text=\r\n Constructor de PriorityEB.\r\n\r\n @param company empresa a la que pertenece la bicicleta\r\n @param location localizaci\u00F3n inicial de la bicicleta\r\n @param targetLocation localizaci\u00F3n de destino\r\n @param id identificador de la bicicleta\r\n @param batteryCapacity capacidad de la bater\u00EDa\r\n
 comment2.target=void recharge()
-comment2.text=\r\n Realiza la recarga utilizando \u00FAnicamente PriorityDock.\r\n No notifica a la empresa.\r\n
-comment3.params=step
-comment3.target=void act(int)
-comment3.text=\r\n Gestiona el desplazamiento de hasta dos localizaciones\r\n por turno.\r\n\r\n @param step turno actual de la simulaci\u00F3n\r\n
-numComments=4
+comment2.text=\r\n Realiza la recarga utilizando \u00FAnicamente PriorityDock.\r\n
+comment3.params=station
+comment3.target=Dock buscarPriorityDockLibre(BikeStation)
+comment3.text=\r\n Busca un PriorityDock libre en una estaci\u00F3n.\r\n\r\n @param station estaci\u00F3n donde se buscar\u00E1 el dock\r\n @return dock libre encontrado o null si no existe\r\n
+comment4.params=dock
+comment4.target=void realizarRecarga(Dock)
+comment4.text=\r\n Realiza las operaciones necesarias para recargar la bicicleta.\r\n\r\n @param dock dock donde se realizar\u00E1 la recarga\r\n
+comment5.params=step
+comment5.target=void act(int)
+comment5.text=\r\n Gestiona el desplazamiento de hasta dos localizaciones\r\n por turno.\r\n\r\n @param step turno actual de la simulaci\u00F3n\r\n
+comment6.target=boolean debePermanecerParada()
+comment6.text=\r\n Comprueba si la bicicleta debe permanecer parada.\r\n\r\n @return true si ha llegado al destino o est\u00E1 en su estaci\u00F3n\r\n
+comment7.target=Location obtenerDestinoMovimiento()
+comment7.text=\r\n Obtiene el destino al que debe dirigirse la bicicleta.\r\n\r\n @return estaci\u00F3n de recarga si existe, o destino final\r\n
+comment8.target=boolean puedeRealizarMovimiento()
+comment8.text=\r\n Comprueba si la bater\u00EDa permite realizar un movimiento.\r\n\r\n @return true si dispone de al menos la energ\u00EDa de un movimiento\r\n
+comment9.params=destino step
+comment9.target=boolean realizarMovimiento(Location, int)
+comment9.text=\r\n Realiza un movimiento hacia el destino indicado.\r\n\r\n @param destino destino del movimiento\r\n @param step turno actual de la simulaci\u00F3n\r\n @return true si ha llegado al destino final o a la estaci\u00F3n\r\n
+numComments=10

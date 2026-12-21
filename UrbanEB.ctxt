@@ -1,10 +1,16 @@
 #BlueJ class context
-#Sat Dec 19 12:47:51 CET 2026
+#Mon Dec 21 11:45:08 CET 2026
 comment0.target=UrbanEB
-comment0.text=\r\n Representa una bicicleta el\u00E9ctrica de tipo Urban.\r\n Puede recargar en docks StandardDock y SolarDock.\r\n\r\n @author\r\n @version\r\n
+comment0.text=\r\n Representa una bicicleta el\u00E9ctrica de tipo Urban.\r\n Puede recargar en docks StandardDock y SolarDock.\r\n\r\n @author Gabriel Marcos de Azc\u00E1rate y Carlos de la Osa Garc\u00EDa\r\n @version 2026\r\n
 comment1.params=company location targetLocation id batteryCapacity
 comment1.target=UrbanEB(EBCompany, Location, Location, java.lang.String, int)
-comment1.text=\r\n Constructor de UrbanEB.\r\n\r\n @param company Compa\u00F1\u00EDa a la que pertenece la bicicleta.\r\n @param location Ubicaci\u00F3n inicial de la bicicleta.\r\n @param targetLocation Destino de la bicicleta.\r\n @param id Identificador de la bicicleta.\r\n @param batteryCapacity Capacidad m\u00E1xima de la bater\u00EDa.\r\n
+comment1.text=\r\n Constructor de UrbanEB.\r\n\r\n @param company empresa a la que pertenece la bicicleta\r\n @param location ubicaci\u00F3n inicial de la bicicleta\r\n @param targetLocation destino de la bicicleta\r\n @param id identificador de la bicicleta\r\n @param batteryCapacity capacidad m\u00E1xima de la bater\u00EDa\r\n
 comment2.target=void recharge()
-comment2.text=\r\n Realiza la recarga y notifica a la empresa.\r\n
-numComments=3
+comment2.text=\r\n Realiza la recarga de la bicicleta.\r\n
+comment3.params=station
+comment3.target=Dock buscarDockLibre(BikeStation)
+comment3.text=\r\n Busca un dock StandardDock o SolarDock libre en una estaci\u00F3n.\r\n\r\n @param station estaci\u00F3n donde se buscar\u00E1 el dock\r\n @return dock compatible libre o null si no se encuentra ninguno\r\n
+comment4.params=dock
+comment4.target=void realizarRecarga(Dock)
+comment4.text=\r\n Realiza las operaciones necesarias para recargar la bicicleta.\r\n\r\n @param dock dock donde se realizar\u00E1 la recarga\r\n
+numComments=5

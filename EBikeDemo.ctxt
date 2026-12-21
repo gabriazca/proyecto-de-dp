@@ -1,5 +1,5 @@
 #BlueJ class context
-#Tue Dec 08 11:19:35 CET 2026
+#Mon Dec 21 11:34:17 CET 2026
 comment0.target=EBikeDemo
 comment0.text=\r\n Proporciona un entorno de demostraci\u00F3n y simulaci\u00F3n de bicicletas\r\n el\u00E9ctricas y estaciones de recarga.\r\n Permite crear los elementos de la simulaci\u00F3n, ejecutar los turnos\r\n y mostrar la informaci\u00F3n inicial y final.\r\n\r\n @author DP Classes\r\n @version 2026\r\n
 comment1.target=EBikeDemo()

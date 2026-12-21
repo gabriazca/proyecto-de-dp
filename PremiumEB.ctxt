@@ -1,10 +1,12 @@
 #BlueJ class context
-#Sat Dec 19 12:47:51 CET 2026
+#Mon Dec 21 11:45:08 CET 2026
 comment0.target=PremiumEB
-comment0.text=\r\n Representa una bicicleta el\u00E9ctrica de tipo Premium.\r\n Solo puede recargar en docks UltraFastDock.\r\n\r\n @author\r\n @version\r\n
+comment0.text=\r\n Representa una bicicleta el\u00E9ctrica de tipo Premium.\r\n Solo puede recargar en docks UltraFastDock.\r\n\r\n @author Gabriel Marcos de Azc\u00E1rate y Carlos de la Osa Garc\u00EDa\r\n @version 2026.10.13\r\n
 comment1.params=company location targetLocation id batteryCapacity
 comment1.target=PremiumEB(EBCompany, Location, Location, java.lang.String, int)
-comment1.text=\r\n Constructor de PremiumEB.\r\n\r\n @param company Compa\u00F1\u00EDa a la que pertenece la bicicleta.\r\n @param location Ubicaci\u00F3n inicial de la bicicleta.\r\n @param targetLocation Destino de la bicicleta.\r\n @param id Identificador de la bicicleta.\r\n @param batteryCapacity Capacidad m\u00E1xima de la bater\u00EDa.\r\n
-comment2.target=void recharge()
-comment2.text=\r\n Realiza la recarga y notifica a la empresa.\r\n
-numComments=3
+comment1.text=\r\n Construye una bicicleta el\u00E9ctrica de tipo Premium.\r\n\r\n @param company compa\u00F1\u00EDa a la que pertenece la bicicleta\r\n @param location ubicaci\u00F3n inicial de la bicicleta\r\n @param targetLocation destino de la bicicleta\r\n @param id identificador de la bicicleta\r\n @param batteryCapacity capacidad m\u00E1xima de la bater\u00EDa\r\n
+comment2.target=Dock buscarUltraFastDockLibre()
+comment2.text=\r\n Busca un UltraFastDock libre en la estaci\u00F3n de recarga actual.\r\n\r\n @return primer UltraFastDock libre encontrado o null si no existe\r\n
+comment3.target=void recharge()
+comment3.text=\r\n Realiza la recarga de la bicicleta Premium.\r\n
+numComments=4

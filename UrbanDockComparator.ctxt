@@ -1,8 +1,14 @@
 #BlueJ class context
-#Sat Dec 19 12:47:51 CET 2026
+#Mon Dec 21 11:45:08 CET 2026
 comment0.target=UrbanDockComparator
-comment0.text=\r\n Compara dos docks seg\u00FAn su coste de carga,\r\n en orden ascendente.\r\n En caso de empate, utiliza el orden de las estaciones\r\n y de los docks.\r\n @author DP Clasess\r\n @version 2026.12.13\r\n
+comment0.text=\r\n Compara dos docks seg\u00FAn su coste de carga,\r\n en orden ascendente.\r\n\r\n En caso de empate, utiliza el orden de las estaciones\r\n y de los docks.\r\n\r\n @author DP Clasess\r\n @version 2026.12.13\r\n
 comment1.params=dock1 dock2
 comment1.target=int compare(Dock, Dock)
-comment1.text=\r\n Compara dos docks seg\u00FAn su coste de carga.\r\n @param dock1 El primer dock.\r\n @param dock2 El segundo dock.\r\n @return El resultado de la comparaci\u00F3n.\r\n
-numComments=2
+comment1.text=\r\n Compara dos docks seg\u00FAn su coste efectivo de carga.\r\n\r\n @param dock1 primer dock que se va a comparar\r\n @param dock2 segundo dock que se va a comparar\r\n @return resultado de la comparaci\u00F3n seg\u00FAn los criterios establecidos\r\n
+comment2.params=dock
+comment2.target=float calcularCosteEfectivo(Dock)
+comment2.text=\r\n Calcula el coste efectivo de carga de un dock.\r\n\r\n Los SolarDock tienen una reducci\u00F3n del diez por ciento.\r\n\r\n @param dock dock cuyo coste se quiere calcular\r\n @return coste efectivo de carga\r\n
+comment3.params=company dock
+comment3.target=BikeStation buscarEstacion(EBCompany, Dock)
+comment3.text=\r\n Busca la estaci\u00F3n de una empresa que contiene un dock.\r\n\r\n @param company empresa cuyas estaciones se recorren\r\n @param dock dock cuya estaci\u00F3n se quiere localizar\r\n @return estaci\u00F3n que contiene el dock o null si no se encuentra\r\n
+numComments=4

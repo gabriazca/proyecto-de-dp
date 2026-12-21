@@ -1,0 +1,14 @@
+#BlueJ class context
+#Mon Dec 21 11:45:08 CET 2026
+comment0.target=CommonDockComparator
+comment0.text=\r\n Compara docks compatibles con bicicletas Common.\r\n Minimiza la suma de las distancias desde la bicicleta a la estaci\u00F3n\r\n y desde la estaci\u00F3n al destino. En caso de empate, aplica velocidad\r\n decreciente, tarifa creciente e identificador.\r\n\r\n @author Gabriel Marcos de Azc\u00E1rate y Carlos de la Osa Garc\u00EDa\r\n @version 2026\r\n
+comment1.params=currentLocation targetLocation
+comment1.target=CommonDockComparator(Location, Location)
+comment1.text=\r\n Construye el comparador para un origen y destino determinados.\r\n\r\n @param currentLocation ubicaci\u00F3n actual de la bicicleta\r\n @param targetLocation destino final de la bicicleta\r\n @throws NullPointerException si el destino es null\r\n
+comment2.params=first second
+comment2.target=int compare(Dock, Dock)
+comment2.text=\r\n Compara dos docks seg\u00FAn la distancia total pasando por sus estaciones.\r\n\r\n @param first primer dock\r\n @param second segundo dock\r\n @return resultado de la comparaci\u00F3n\r\n
+comment3.params=dock
+comment3.target=BikeStation buscarEstacion(Dock)
+comment3.text=\r\n Busca la estaci\u00F3n que contiene el dock recibido.\r\n\r\n @param dock dock cuya estaci\u00F3n se busca\r\n @return estaci\u00F3n correspondiente\r\n @throws IllegalArgumentException si el dock no pertenece a la empresa\r\n
+numComments=4

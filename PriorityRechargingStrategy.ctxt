@@ -1,8 +1,8 @@
 #BlueJ class context
-#Sat Dec 19 11:32:17 CET 2026
+#Mon Dec 21 11:46:02 CET 2026
 comment0.target=PriorityRechargingStrategy
-comment0.text=\r\n Estrategia de recarga para bicicletas Priority.\r\n Selecciona el PriorityDock m\u00E1s cercano al destino final.\r\n\r\n @author\r\n @version\r\n
-comment1.params=eb
-comment1.target=void calculateRechargingPosition(ElectricBike)
-comment1.text=\r\n Calcula la ubicaci\u00F3n de recarga m\u00E1s conveniente\r\n para una bicicleta Priority.\r\n\r\n @param eb bicicleta el\u00E9ctrica que necesita recargar\r\n
-numComments=2
+comment0.text=\r\n Estrategia de recarga para bicicletas Priority.\r\n Selecciona el PriorityDock alcanzable cuya estaci\u00F3n queda m\u00E1s cerca\r\n del destino final.\r\n
+comment1.target=PriorityRechargingStrategy()
+comment2.params=eb
+comment2.target=void calculateRechargingPosition(ElectricBike)
+numComments=3

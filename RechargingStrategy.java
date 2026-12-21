@@ -1,17 +1,23 @@
 
 /**
- * Define la estrategia para seleccionar
- * la ubicación de recarga de una bicicleta.
+ * Define el contrato que deben cumplir las estrategias
+ * encargadas de seleccionar la ubicación de recarga
+ * de una bicicleta eléctrica.
  *
- * @author
- * @version
+ * Cada implementación establece sus propios criterios
+ * para elegir una ubicación de recarga.
+ *
+ * @author Gabriel Marcos de Azcárate y Carlos de la Osa García
+ * @version 2026
  */
 public interface RechargingStrategy
 {
     /**
-     * Calcula la ubicación de recarga más conveniente.
+     * Calcula y establece la ubicación donde debe recargar
+     * la bicicleta eléctrica.
      *
-     * @param eb bicicleta eléctrica que necesita recargar
+     * @param eb bicicleta eléctrica cuya ubicación de recarga
+     *           se quiere calcular
      */
-    public void calculateRechargingPosition(ElectricBike eb);
+    void calculateRechargingPosition(ElectricBike eb);
 }

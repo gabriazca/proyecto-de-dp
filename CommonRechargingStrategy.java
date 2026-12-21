@@ -1,103 +1,63 @@
+
 import java.util.ArrayList;
-import java.util.Iterator;
+import java.util.Collections;
 import java.util.List;
 
 /**
  * Estrategia de recarga para bicicletas Common.
- * Selecciona un StandardDock disponible.
- *
- * @author
- * @version
+ * Selecciona la estación alcanzable que minimiza el recorrido total
+ * hasta el destino y dispone de un StandardDock libre.
  */
-public class CommonRechargingStrategy implements RechargingStrategy
-{
-    /**
-     * Calcula la ubicación de recarga más conveniente
-     * para una bicicleta Common.
-     *
-     * @param eb bicicleta eléctrica que necesita recargar
-     */
+public class CommonRechargingStrategy implements RechargingStrategy {
+
+    // Constructor de la estrategia Common.
+    public CommonRechargingStrategy() { }
+
+    // Calcula y asigna la estación de recarga.
     @Override
-    public void calculateRechargingPosition(ElectricBike eb)
-    {
-        // Se guarda la ubicación de la estación actual.
-        Location estacionActual = null;
+    public void calculateRechargingPosition(ElectricBike eb) {
 
-        // Lista donde se almacenan los docks compatibles y libres.
-        List<Dock> docksDisponibles = new ArrayList<Dock>();
+        // Limpiamos la ubicación de recarga anterior.
+        eb.clearRechargingLocation();
 
-        // Se elimina cualquier ubicación de recarga anterior.
-        eb.rechargingLocation = null;
-
-        // Solo se buscan estaciones si la bicicleta no tiene
-        // batería suficiente para llegar directamente al destino.
         if (!eb.enoughBattery()) {
 
-            // Se recorren las estaciones de la empresa.
-            Iterator<BikeStation> it =
-                eb.company.getStations().iterator();
+            // Buscamos la estación actual.
+            Location currentStation =
+                    RechargingSupport.findCurrentStation(eb);
 
-            while (it.hasNext()) {
+            // Obtenemos los docks alcanzables.
+            List<Dock> reachable =
+                    RechargingSupport.findReachableDocks(eb);
 
-                // Se obtiene la siguiente estación.
-                BikeStation station = it.next();
+            // Filtramos los StandardDock.
+            List<Dock> available = new ArrayList<>();
 
-                // Se calcula la distancia entre la bicicleta
-                // y la estación.
-                int distanciaActual =
-                    eb.location.distancia(station.getLocation());
-
-                // Se calcula la energía necesaria para llegar.
-                int energiaNecesaria =
-                    distanciaActual * ElectricBike.MOVING_COST;
-
-                // Se guarda la estación actual.
-                if (eb.location.equals(station.getLocation())) {
-                    estacionActual = station.getLocation();
-                }
-
-                // No se elige la estación actual como primera parada.
-                // Se comprueba que tenga batería suficiente.
-                if (!eb.location.equals(station.getLocation()) &&
-                    eb.batteryLevel >= energiaNecesaria) {
-
-                    // Se recorren los docks de la estación.
-                    for (Dock dock : station.getDocks()) {
-
-                        // Solo se admiten StandardDock libres.
-                        if (dock.isFree() &&
-                            dock instanceof StandardDock) {
-
-                            docksDisponibles.add(dock);
-                        }
-                    }
+            for (Dock dock : reachable) {
+                if (dock instanceof StandardDock) {
+                    available.add(dock);
                 }
             }
 
-            // Se comprueba que exista algún dock disponible.
-            if (!docksDisponibles.isEmpty()) {
+            // Ordenamos según la distancia total del recorrido.
+            Collections.sort(available,
+                    new CommonDockComparator(
+                            eb.getLocation(),
+                            eb.getTargetLocation()));
 
-                // Se selecciona el primer dock disponible.
-                Dock mejorDock = docksDisponibles.get(0);
+            // Asignamos la estación seleccionada.
+            if (!available.isEmpty()) {
+                Location selectedStation =
+                        RechargingSupport.findStationLocation(
+                                eb, available.get(0));
 
-                // Se busca la estación a la que pertenece.
-                for (BikeStation station : eb.company.getStations()) {
-
-                    if (station.getDocks().contains(mejorDock)) {
-
-                        // Se establece la ubicación de recarga.
-                        eb.rechargingLocation = station.getLocation();
-                        break;
-                    }
-                }
+                eb.setRechargingLocation(selectedStation);
             }
 
-            // Si no encuentra otro dock alcanzable,
-            // permanece en la estación actual.
-            if (eb.rechargingLocation == null &&
-                estacionActual != null) {
-
-                eb.rechargingLocation = estacionActual;
+            // Si no hay docks disponibles, mantenemos la estación actual.
+            if (eb.getRechargingLocation() == null
+                    && currentStation != null) {
+                eb.setRechargingLocation(currentStation);
             }
         }
     }

@@ -1,15 +1,13 @@
 
-
-
 /**
  * Representa una bicicleta eléctrica de tipo Common.
  * Solo puede recargar en docks StandardDock.
  *
- * @author
- * @version
+ * @author Gabriel Marcos de Azcárate y Carlos de la Osa García
+ * @version 2026
  */
-public class CommonEB extends ElectricBike
-{
+public class CommonEB extends ElectricBike {
+
     /**
      * Constructor de CommonEB.
      *
@@ -21,66 +19,71 @@ public class CommonEB extends ElectricBike
      */
     public CommonEB(EBCompany company, Location location,
                     Location targetLocation, String id,
-                    int batteryCapacity)
-    {
+                    int batteryCapacity) {
+
+        // Se inicializan los atributos heredados de ElectricBike.
         super(company, location, targetLocation, id, batteryCapacity);
     }
 
-    
     /**
-     * Realiza la recarga y notifica a la empresa.
+     * Realiza la recarga de la bicicleta.
      */
     @Override
-    public void recharge()
-    {
-        // Se obtiene la estación donde debe recargar la bicicleta.
-        BikeStation station =
-            company.getBikeStation(rechargingLocation);
+    public void recharge() {
 
-        // Se guarda el dock libre donde se realizará la recarga.
-        Dock dockLibre = null;
+        // Se obtiene la estación donde debe realizarse la recarga.
+        BikeStation station = getCompany().getBikeStation(getRechargingLocation());
 
-        if (station != null) {
+        // Se busca un StandardDock libre en la estación.
+        Dock dockLibre = buscarStandardDockLibre(station);
 
-            // Se recorren los docks de la estación.
-            for (Dock dock : station.getDocks()) {
-
-                // Se busca un StandardDock que esté libre.
-                if (dock.isFree() && dock instanceof StandardDock) {
-                    dockLibre = dock;
-                    break;
-                }
-            }
-        }
-
-        // Si se encuentra un dock libre, se realiza la recarga.
+        // Solo se realiza la recarga si existe un dock disponible.
         if (dockLibre != null) {
-
-            // Se calcula la energía que necesita la bicicleta.
-            int whCargados = batteryCapacity - batteryLevel;
-
-            // Se actualizan los datos de la bicicleta.
-            docks.add(dockLibre);
-            wsCharged = wsCharged + whCargados;
-            incrementCharges();
-
-            // Se realiza la recarga desde el propio dock.
-            float coste = dockLibre.recharge(this, whCargados);
-
-            // Se actualiza el coste de la bicicleta.
-            chargestCost = chargestCost + coste;
-
-            // Se completa la batería.
-            batteryLevel = batteryCapacity;
-
-            // Se libera el dock al terminar la recarga.
-            dockLibre.release();
-
-            // Se calcula de nuevo la ruta con la batería completa.
-            calculateRoute();
-
-            // Se notifica a la empresa indicando el dock y la bicicleta.
-            company.notifyRecharge(dockLibre, this);
+            realizarRecarga(dockLibre);
         }
+    }
+
+    /**
+     * Busca un StandardDock libre en una estación.
+     *
+     * @param station estación donde se buscará el dock
+     * @return primer StandardDock libre encontrado o null si no existe
+     */
+    private Dock buscarStandardDockLibre(BikeStation station) {
+
+        Dock resultado = null;
+
+        // La estación centraliza la selección según compatibilidad y orden.
+        if (station != null) {
+            resultado = station.getFirstCompatibleDock(this);
+        }
+
+        return resultado;
+    }
+
+    /**
+     * Ejecuta el proceso completo de recarga en el dock seleccionado.
+     *
+     * @param dock dock donde se realizará la recarga
+     */
+    private void realizarRecarga(Dock dock) {
+
+        // Se calcula la energía necesaria para completar la batería.
+        int whCargados = getBatteryCapacity() - getBatteryLevel();
+
+        // Se registra el dock utilizado y el orden de la recarga.
+        registrarDockUtilizado(dock);
+
+        // Se registra la energía cargada y se incrementa el contador.
+        float coste = dock.recharge(this, whCargados);
+
+        // La clase base centraliza la actualización de las métricas.
+        actualizarDatosRecarga(whCargados, coste);
+
+        // Se libera el dock para que pueda utilizarlo otra bicicleta.
+        dock.release();
+
+        // Se recalcula la ruta con la batería completa.
+        calculateRoute();
     }
 }

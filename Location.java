@@ -53,18 +53,24 @@ public class Location
     // ==================================================
 
     /**
-     * @return La coordenada x.
+     * Obtiene la coordenada horizontal de la ubicación.
+     *
+     * @return coordenada x
      */
     public int getX()
     {
+        // Se devuelve la coordenada horizontal.
         return x;
     }
 
     /**
-     * @return La coordenada y.
+     * Obtiene la coordenada vertical de la ubicación.
+     *
+     * @return coordenada y
      */
     public int getY()
     {
+        // Se devuelve la coordenada vertical.
         return y;
     }
 
@@ -115,6 +121,19 @@ public class Location
     }
 
     /**
+     * Obtiene la siguiente posición hacia el destino.
+     * Alias en inglés del método {@link #siguienteUbicacion(Location)}.
+     *
+     * @param destination posición de destino
+     * @return nueva posición situada un paso más cerca del destino
+     * @throws NullPointerException si destination es null
+     */
+    public Location nextLocation(Location destination)
+    {
+        return siguienteUbicacion(destination);
+    }
+
+    /**
      * Determina el número de movimientos necesarios para llegar
      * desde esta ubicación hasta el destino, utilizando la
      * distancia de Chebyshev.
@@ -156,6 +175,19 @@ public class Location
         }
 
         return distancia;
+    }
+
+    /**
+     * Calcula la distancia de Chebyshev hasta otra posición.
+     * Alias en inglés del método {@link #distancia(Location)}.
+     *
+     * @param destination posición de destino
+     * @return máximo entre las diferencias absolutas de las coordenadas
+     * @throws NullPointerException si destination es null
+     */
+    public int distance(Location destination)
+    {
+        return distancia(destination);
     }
 
     // ==================================================
@@ -201,6 +233,7 @@ public class Location
     @Override
     public int hashCode()
     {
+        // Se combinan ambas coordenadas en un único valor entero.
         return (y << 16) + x;
     }
 
@@ -214,6 +247,7 @@ public class Location
     @Override
     public String toString()
     {
+        // Se conserva el formato de coordenadas utilizado en la salida.
         return getX() + "-" + getY();
     }
 }

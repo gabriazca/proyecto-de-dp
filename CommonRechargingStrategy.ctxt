@@ -1,8 +1,8 @@
 #BlueJ class context
-#Sat Dec 19 12:47:51 CET 2026
+#Mon Dec 21 11:45:08 CET 2026
 comment0.target=CommonRechargingStrategy
-comment0.text=\r\n Estrategia de recarga para bicicletas Common.\r\n Selecciona un StandardDock disponible.\r\n\r\n @author\r\n @version\r\n
-comment1.params=eb
-comment1.target=void calculateRechargingPosition(ElectricBike)
-comment1.text=\r\n Calcula la ubicaci\u00F3n de recarga m\u00E1s conveniente\r\n para una bicicleta Common.\r\n\r\n @param eb bicicleta el\u00E9ctrica que necesita recargar\r\n
-numComments=2
+comment0.text=\r\n Estrategia de recarga para bicicletas Common.\r\n Selecciona la estaci\u00F3n alcanzable que minimiza el recorrido total\r\n hasta el destino y dispone de un StandardDock libre.\r\n
+comment1.target=CommonRechargingStrategy()
+comment2.params=eb
+comment2.target=void calculateRechargingPosition(ElectricBike)
+numComments=3

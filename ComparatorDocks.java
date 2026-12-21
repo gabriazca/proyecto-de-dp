@@ -10,6 +10,7 @@ import java.util.Comparator;
  */
 public class ComparatorDocks implements Comparator<Dock>
 {
+
     /**
      * Compara dos objetos {@link Dock} para establecer un orden.
      * @param c1 El primer dock que se va a comparar.

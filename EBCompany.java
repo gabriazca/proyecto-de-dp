@@ -1,63 +1,48 @@
-
 import java.util.Set;
 import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.TreeMap;
 import java.util.Collections;
 import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.ArrayList;
 
 /**
- * Modela el funcionamiento de una empresa de bicicletas eléctricas (EB).
- * Gestiona una flota de ElectricBike y una red de BikeStation.
+ * Modela el funcionamiento de una empresa de bicicletas eléctricas.
+ * Gestiona las bicicletas, las estaciones y el registro de recargas.
  *
  * @author Gabriel Marcos de Azcárate y Carlos de la Osa García
- * @author DP classes
- * @version 2026.12.14
+ * @version 2026.12.19
  */
 public class EBCompany
 {
-    // ==================================================
-    // ATRIBUTOS
-    // ==================================================
-
-    /**
-     * Única instancia de la compañía.
-     */
+    /** Única instancia de la compañía. */
     private static EBCompany companiaUnica;
 
-    /**
-     * Nombre identificativo de la empresa.
-     */
+    /** Nombre identificativo de la empresa. */
     private String name;
 
-    /**
-     * Bicicletas suscritas a la empresa.
-     */
+    /** Bicicletas suscritas a la empresa. */
     private Set<ElectricBike> subscribedBikes;
 
-    /**
-     * Estaciones gestionadas por la empresa.
-     */
+    /** Estaciones gestionadas por la empresa. */
     private Set<BikeStation> stations;
 
     /**
-     * Registro de los docks en los que se han realizado recargas
-     * y de las bicicletas que han notificado dichas recargas.
+     * Registro de los docks y las bicicletas que aparecen
+     * en el informe de recargas de la compañía.
      */
-    private Map<Dock, Set<ElectricBike>> rechargeRegister;
-
-    // ==================================================
-    // CONSTRUCTOR
-    // ==================================================
+    private Map<Dock, List<ElectricBike>> rechargeRegister;
 
     /**
      * Constructor privado de EBCompany.
      *
-     * @param name Nombre de la empresa.
-     * @throws NullPointerException Si el nombre es null.
+     * @param name nombre de la empresa
+     * @throws NullPointerException si el nombre es null
      */
     private EBCompany(String name)
     {
+        // Se comprueba que la compañía tenga un nombre válido.
         if (name == null) {
             throw new NullPointerException(
                 "El nombre de la empresa no puede ser null");
@@ -67,109 +52,106 @@ public class EBCompany
         subscribedBikes = new LinkedHashSet<>();
         stations = new LinkedHashSet<>();
 
-        rechargeRegister = new TreeMap<Dock, Set<ElectricBike>>(
+        // Se ordenan los docks por su identificador.
+        rechargeRegister = new TreeMap<Dock, List<ElectricBike>>(
             new DockIdComparator());
     }
-
-    // ==================================================
-    // SINGLETON
-    // ==================================================
 
     /**
      * Obtiene la única instancia de EBCompany.
      * Si todavía no existe, la crea.
      *
-     * @param name Nombre de la empresa.
-     * @return Única instancia de EBCompany.
+     * @param name nombre de la empresa
+     * @return única instancia de EBCompany
      */
     public static synchronized EBCompany getInstance(String name)
     {
+        // Se crea la compañía únicamente cuando todavía no existe.
         if (companiaUnica == null) {
             companiaUnica = new EBCompany(name);
         }
 
-        return companiaUnica;
+        EBCompany resultado = companiaUnica;
+        return resultado;
     }
-
-    // ==================================================
-    // MÉTODOS PRIVADOS
-    // ==================================================
 
     /**
-     * Crea una copia del registro de recargas.
-     * Las colecciones internas tampoco pueden modificarse
-     * desde fuera de la compañía.
+     * Crea una copia independiente del registro de recargas.
      *
-     * @return Copia no modificable del registro.
+     * @return copia no modificable del registro
      */
-    private Map<Dock, Set<ElectricBike>> crearCopiaRegistro()
+    private Map<Dock, List<ElectricBike>> crearCopiaRegistro()
     {
-        Map<Dock, Set<ElectricBike>> copia =
-            new LinkedHashMap<>();
+        // Se crea un mapa independiente para proteger el registro interno.
+        Map<Dock, List<ElectricBike>> copia = new LinkedHashMap<>();
 
-        for (Map.Entry<Dock, Set<ElectricBike>> entrada
+        // Se copia cada lista para evitar modificaciones externas.
+        for (Map.Entry<Dock, List<ElectricBike>> entrada
                 : rechargeRegister.entrySet()) {
 
-            Set<ElectricBike> bicicletas =
-                new LinkedHashSet<>(entrada.getValue());
+            List<ElectricBike> bicicletas =
+                new ArrayList<>(entrada.getValue());
 
+            // Se impide modificar la lista desde el exterior.
             copia.put(
                 entrada.getKey(),
-                Collections.unmodifiableSet(bicicletas));
+                Collections.unmodifiableList(bicicletas));
         }
 
-        return Collections.unmodifiableMap(copia);
-    }
+        Map<Dock, List<ElectricBike>> resultado =
+            Collections.unmodifiableMap(copia);
 
-    // ==================================================
-    // GETTERS
-    // ==================================================
+        return resultado;
+    }
 
     /**
      * Obtiene el nombre de la empresa.
      *
-     * @return Nombre identificativo.
+     * @return nombre identificativo
      */
     public String getName()
     {
-        return name;
+        String resultado = name;
+        return resultado;
     }
 
     /**
      * Obtiene el número de estaciones gestionadas.
      *
-     * @return Número total de estaciones.
+     * @return número total de estaciones
      */
     public int getNumberOfStations()
     {
-        return stations.size();
+        int resultado = stations.size();
+        return resultado;
     }
 
     /**
      * Obtiene el número de bicicletas suscritas.
      *
-     * @return Número total de bicicletas.
+     * @return número total de bicicletas
      */
     public int getNumberOfSubscribedBikes()
     {
-        return subscribedBikes.size();
+        int resultado = subscribedBikes.size();
+        return resultado;
     }
 
     /**
      * Busca una estación mediante su identificador.
      *
-     * @param id Identificador de la estación.
-     * @return Estación encontrada o null si no existe.
+     * @param id identificador de la estación
+     * @return estación encontrada o null si no existe
      */
     public BikeStation getBikeStation(String id)
     {
         BikeStation resultado = null;
         boolean encontrada = false;
 
+        // Se busca la estación por su identificador.
         for (BikeStation station : stations) {
-            if (!encontrada &&
-                station.getIdentificador().equals(id)) {
-
+            if (!encontrada
+                    && station.getIdentificador().equals(id)) {
                 resultado = station;
                 encontrada = true;
             }
@@ -181,54 +163,59 @@ public class EBCompany
     /**
      * Obtiene las estaciones gestionadas por la empresa.
      *
-     * @return Conjunto no modificable de estaciones.
+     * @return conjunto no modificable de estaciones
      */
     public Set<BikeStation> getStations()
     {
-        return Collections.unmodifiableSet(stations);
+        // Se devuelve una vista que no permite modificar el conjunto.
+        Set<BikeStation> resultado =
+            Collections.unmodifiableSet(stations);
+
+        return resultado;
     }
 
     /**
      * Devuelve la posición de una estación dentro de la compañía.
      *
-     * @param station Estación cuya posición se busca.
-     * @return Posición de la estación.
+     * @param station estación cuya posición se busca
+     * @return posición de la estación
      */
     public int getStationPosition(BikeStation station)
     {
         int position = 0;
         boolean encontrada = false;
 
+        // Se recorre el conjunto respetando su orden de registro.
         for (BikeStation current : stations) {
             if (!encontrada) {
                 if (current.equals(station)) {
                     encontrada = true;
-                }
-                else {
+                } else {
                     position++;
                 }
             }
         }
 
-        return position;
+        int resultado = position;
+        return resultado;
     }
 
     /**
      * Busca una estación mediante su ubicación.
      *
-     * @param location Ubicación de la estación.
-     * @return Estación encontrada o null si no existe.
+     * @param location ubicación de la estación
+     * @return estación encontrada o null si no existe
      */
     public BikeStation getBikeStation(Location location)
     {
         BikeStation resultado = null;
         boolean encontrada = false;
 
+        // Se comprueba que la ubicación recibida sea válida.
         if (location != null) {
             for (BikeStation station : stations) {
-                if (!encontrada &&
-                    station.getLocation().equals(location)) {
-
+                if (!encontrada
+                        && station.getLocation().equals(location)) {
                     resultado = station;
                     encontrada = true;
                 }
@@ -241,24 +228,25 @@ public class EBCompany
     /**
      * Obtiene una copia no modificable del registro de recargas.
      *
-     * @return Registro de recargas.
+     * @return registro de recargas
      */
-    public Map<Dock, Set<ElectricBike>> getRechargeRegister()
+    public Map<Dock, List<ElectricBike>> getRechargeRegister()
     {
-        return crearCopiaRegistro();
-    }
+        // Se devuelve una copia defensiva del registro.
+        Map<Dock, List<ElectricBike>> resultado =
+            crearCopiaRegistro();
 
-    // ==================================================
-    // GESTIÓN DE BICICLETAS Y ESTACIONES
-    // ==================================================
+        return resultado;
+    }
 
     /**
      * Añade una bicicleta a la flota de la empresa.
      *
-     * @param bike Bicicleta que se desea añadir.
+     * @param bike bicicleta que se desea añadir
      */
     public void addElectricBike(ElectricBike bike)
     {
+        // Se ignoran referencias nulas.
         if (bike != null) {
             subscribedBikes.add(bike);
         }
@@ -267,10 +255,11 @@ public class EBCompany
     /**
      * Añade una estación a la red de la empresa.
      *
-     * @param station Estación que se desea añadir.
+     * @param station estación que se desea añadir
      */
     public void addBikeStation(BikeStation station)
     {
+        // Se ignoran referencias nulas.
         if (station != null) {
             stations.add(station);
         }
@@ -282,66 +271,99 @@ public class EBCompany
      */
     public void reset()
     {
+        // Se vacían todas las estructuras que mantienen el estado.
         subscribedBikes.clear();
         stations.clear();
         rechargeRegister.clear();
     }
 
-    // ==================================================
-    // REGISTRO DE RECARGAS
-    // ==================================================
+    /**
+     * Comprueba si el dock debe aparecer en el registro de empresa.
+     *
+     * @param dock dock que se desea comprobar
+     * @return true si debe incluirse en el registro
+     */
+    private boolean debeRegistrarDock(Dock dock)
+    {
+        // Los docks prioritarios no aparecen en Company Info.
+        boolean resultado = !(dock instanceof PriorityDock);
+
+        return resultado;
+    }
+
+    /**
+     * Comprueba si una bicicleta todavía no está registrada en un dock.
+     *
+     * @param bicicletas bicicletas ya registradas en el dock
+     * @param eb bicicleta que se quiere registrar
+     * @return true si la bicicleta todavía no aparece en la lista
+     */
+    private boolean noEstaRegistrada(List<ElectricBike> bicicletas,
+                                     ElectricBike eb)
+    {
+        // Cada bicicleta debe aparecer una sola vez por cada dock.
+        boolean resultado = !bicicletas.contains(eb);
+
+        return resultado;
+    }
 
     /**
      * Registra una bicicleta que ha notificado una recarga
      * en un determinado dock.
      *
-     * @param dock Dock donde se ha realizado la recarga.
-     * @param eb Bicicleta que ha notificado la recarga.
-     * @throws IllegalArgumentException Si algún parámetro es null.
+     * Cada bicicleta aparece una sola vez por dock y el informe
+     * no incluye los docks prioritarios.
+     *
+     * @param dock dock donde se ha realizado la recarga
+     * @param eb bicicleta que ha notificado la recarga
+     * @throws IllegalArgumentException si algún parámetro es null
      */
     public void notifyRecharge(Dock dock, ElectricBike eb)
     {
+        // Se validan las referencias antes de modificar el registro.
         if (dock == null || eb == null) {
             throw new IllegalArgumentException(
                 "El dock y la bicicleta no pueden ser null");
         }
 
-        Set<ElectricBike> bicicletas = rechargeRegister.get(dock);
+        // Se excluyen los docks prioritarios del informe.
+        if (debeRegistrarDock(dock)) {
+            List<ElectricBike> bicicletas =
+                rechargeRegister.get(dock);
 
-        if (bicicletas == null) {
-            bicicletas = new LinkedHashSet<>();
-            rechargeRegister.put(dock, bicicletas);
+            // Se crea la lista si el dock todavía no está registrado.
+            if (bicicletas == null) {
+                bicicletas = new ArrayList<>();
+                rechargeRegister.put(dock, bicicletas);
+            }
+
+            // Se evita duplicar una bicicleta que ya usó este dock.
+            if (noEstaRegistrada(bicicletas, eb)) {
+                bicicletas.add(eb);
+            }
         }
-
-        bicicletas.add(eb);
     }
-
-    // ==================================================
-    // EQUALS Y HASHCODE
-    // ==================================================
 
     /**
      * Comprueba si dos empresas son iguales.
      * Dos empresas son iguales si tienen el mismo nombre.
      *
-     * @param otro Objeto con el que se compara.
-     * @return true si tienen el mismo nombre.
+     * @param otro objeto con el que se compara
+     * @return true si tienen el mismo nombre
      */
     @Override
     public boolean equals(Object otro)
     {
         boolean resultado;
 
+        // Se comprueba primero si ambas referencias son idénticas.
         if (this == otro) {
             resultado = true;
-        }
-        else if (otro == null) {
+        } else if (otro == null) {
             resultado = false;
-        }
-        else if (!(otro instanceof EBCompany)) {
+        } else if (!(otro instanceof EBCompany)) {
             resultado = false;
-        }
-        else {
+        } else {
             EBCompany otra = (EBCompany) otro;
             resultado = name.equals(otra.name);
         }
@@ -352,11 +374,12 @@ public class EBCompany
     /**
      * Calcula el código hash de la empresa.
      *
-     * @return Código hash del nombre.
+     * @return código hash del nombre
      */
     @Override
     public int hashCode()
     {
-        return name.hashCode();
+        int resultado = name.hashCode();
+        return resultado;
     }
 }

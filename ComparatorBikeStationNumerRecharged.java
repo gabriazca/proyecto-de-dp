@@ -17,6 +17,7 @@ public class ComparatorBikeStationNumerRecharged implements Comparator<BikeStati
      */
     @Override
     public int compare(BikeStation bs1, BikeStation bs2) {
+        // Primero se compara el número de bicicletas en orden decreciente.
         int resultado;
 
         resultado = Integer.compare(bs2.getNumberEVRecharged(),

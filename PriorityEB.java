@@ -3,9 +3,12 @@
  * Representa una bicicleta eléctrica de tipo Priority.
  * Puede desplazarse hasta dos localizaciones por turno
  * y solo puede recargar en docks PriorityDock.
+ *
+ * @author Gabriel Marcos de Azcárate y Carlos de la Osa García
+ * @version 2026
  */
-public class PriorityEB extends ElectricBike
-{
+public class PriorityEB extends ElectricBike {
+
     /**
      * Constructor de PriorityEB.
      *
@@ -16,57 +19,74 @@ public class PriorityEB extends ElectricBike
      * @param batteryCapacity capacidad de la batería
      */
     public PriorityEB(EBCompany company, Location location,
-                     Location targetLocation, String id,
-                     int batteryCapacity)
-    {
+                      Location targetLocation, String id,
+                      int batteryCapacity) {
+
+        // Se inicializan los atributos heredados.
         super(company, location, targetLocation, id, batteryCapacity);
     }
 
     /**
      * Realiza la recarga utilizando únicamente PriorityDock.
-     * No notifica a la empresa.
      */
     @Override
-    public void recharge()
-    {
-        BikeStation station = company.getBikeStation(rechargingLocation);
+    public void recharge() {
 
-        // Se busca un PriorityDock libre en la estación.
-        Dock dockLibre = null;
+        // Se obtiene la estación correspondiente a la ubicación de recarga.
+        BikeStation station = getCompany().getBikeStation(getRechargingLocation());
 
-        if (station != null) {
-            for (Dock dock : station.getDocks()) {
-                if (dock.isFree() && dock instanceof PriorityDock) {
-                    dockLibre = dock;
-                    break;
-                }
-            }
-        }
+        // Se busca un PriorityDock libre.
+        Dock dockLibre = buscarPriorityDockLibre(station);
 
-        // Si se encuentra un dock libre, se realiza la recarga.
+        // Solo se recarga cuando existe un dock disponible.
         if (dockLibre != null) {
-            int whCargados = batteryCapacity - batteryLevel;
-
-            // Se actualizan los datos de la bicicleta.
-            docks.add(dockLibre);
-            wsCharged = wsCharged + whCargados;
-            incrementCharges();
-
-            // Se realiza la recarga desde el propio dock.
-            float coste = dockLibre.recharge(this, whCargados);
-
-            // Se actualiza el coste de la bicicleta.
-            chargestCost = chargestCost + coste;
-
-            // Se completa la batería.
-            batteryLevel = batteryCapacity;
-
-            // Se libera el dock al terminar la recarga.
-            dockLibre.release();
-
-            // Se calcula de nuevo la ruta con la batería completa.
-            calculateRoute();
+            realizarRecarga(dockLibre);
         }
+    }
+
+    /**
+     * Busca un PriorityDock libre en una estación.
+     *
+     * @param station estación donde se buscará el dock
+     * @return dock libre encontrado o null si no existe
+     */
+    private Dock buscarPriorityDockLibre(BikeStation station) {
+
+        // Inicialmente no se dispone de ningún dock.
+        Dock resultado = null;
+
+        // La estación selecciona el dock compatible más rápido que esté libre.
+        if (station != null) {
+            resultado = station.getFastestCompatibleDock(this);
+        }
+
+        return resultado;
+    }
+
+    /**
+     * Realiza las operaciones necesarias para recargar la bicicleta.
+     *
+     * @param dock dock donde se realizará la recarga
+     */
+    private void realizarRecarga(Dock dock) {
+
+        // Se calcula la energía necesaria para completar la batería.
+        int whCargados = getBatteryCapacity() - getBatteryLevel();
+
+        // Se registra el dock utilizado y el orden de la recarga.
+        registrarDockUtilizado(dock);
+
+        // Se registra la energía cargada y se incrementa el contador.
+        float coste = dock.recharge(this, whCargados);
+
+        // La clase base centraliza la actualización de las métricas.
+        actualizarDatosRecarga(whCargados, coste);
+
+        // Se libera el dock para futuros usos.
+        dock.release();
+
+        // Se recalcula la ruta con la batería completa.
+        calculateRoute();
     }
 
     /**
@@ -75,68 +95,109 @@ public class PriorityEB extends ElectricBike
      *
      * @param step turno actual de la simulación
      */
-    
-@Override
-public void act(int step)
-{
-    // Si ya ha llegado a su destino final, permanece parada.
-    if (location.equals(targetLocation)) {
-        idleCount++;
-    }
-    // Si ya está en la estación de recarga asignada, espera allí.
-    else if (rechargingLocation != null &&
-             location.equals(rechargingLocation)) {
-        idleCount++;
-    }
-    else {
-        Location destino;
+    @Override
+    public void act(int step) {
 
-        // Se decide si debe dirigirse a la estación o al destino final.
-        if (rechargingLocation != null) {
-            destino = rechargingLocation;
+        // Si ya ha llegado al destino o está esperando en la estación,
+        // no realiza ningún movimiento durante este turno.
+        if (debePermanecerParada()) {
+            incrementarIdleCount();
+
+        } else if (!puedeAlcanzarDestinoActual()) {
+            // No consume batería si no puede completar el trayecto asignado.
+            incrementarIdleCount();
+
         } else {
-            destino = targetLocation;
-        }
 
-        // Se comprueba que tenga batería para realizar el primer salto.
-        if (batteryLevel >= MOVING_COST) {
+            // Se determina si debe dirigirse a la estación o al destino.
+            Location destino = obtenerDestinoMovimiento();
 
-            // Se calcula la siguiente posición y se consume batería.
-            Location siguiente = location.siguienteUbicacion(destino);
-            reduceBatteryLevel();
-            location = siguiente;
+            // Se intenta realizar el primer movimiento.
+            boolean haLlegado = realizarMovimiento(destino, step);
 
-            // Si llega al destino final, se guarda el turno de llegada.
-            if (location.equals(targetLocation)) {
-                arrivingStep = step;
-            }
-            // Si llega a la estación, intenta recargar.
-            else if (rechargingLocation != null &&
-                     location.equals(rechargingLocation)) {
-                recharge();
-            }
-            else {
-                // Se comprueba que tenga batería para el segundo salto.
-                if (batteryLevel >= MOVING_COST) {
-
-                    // Se realiza el segundo salto.
-                    siguiente = location.siguienteUbicacion(destino);
-                    reduceBatteryLevel();
-                    location = siguiente;
-
-                    // Se comprueba si ha llegado al destino final.
-                    if (location.equals(targetLocation)) {
-                        arrivingStep = step;
-                    }
-                    // Se comprueba si ha llegado a la estación.
-                    else if (rechargingLocation != null &&
-                             location.equals(rechargingLocation)) {
-                        recharge();
-                    }
-                }
+            // Si no ha llegado a ningún destino y tiene batería,
+            // puede realizar el segundo movimiento.
+            if (!haLlegado && puedeRealizarMovimiento()) {
+                realizarMovimiento(destino, step);
             }
         }
     }
-}
 
+    /**
+     * Comprueba si la bicicleta debe permanecer parada.
+     *
+     * @return true si ha llegado al destino o está en su estación
+     */
+    private boolean debePermanecerParada() {
+
+        // Se comprueba si ya se encuentra en un destino o estación asignada.
+        boolean resultado = getLocation().equals(getTargetLocation())
+                || (getRechargingLocation() != null
+                && getLocation().equals(getRechargingLocation()));
+
+        return resultado;
+    }
+
+    /**
+     * Obtiene el destino al que debe dirigirse la bicicleta.
+     *
+     * @return estación de recarga si existe, o destino final
+     */
+    private Location obtenerDestinoMovimiento() {
+
+        Location resultado;
+
+        // Se prioriza la estación de recarga cuando está asignada.
+        if (getRechargingLocation() != null) {
+            resultado = getRechargingLocation();
+        } else {
+            resultado = getTargetLocation();
+        }
+
+        return resultado;
+    }
+
+    /**
+     * Comprueba si la batería permite realizar un movimiento.
+     *
+     * @return true si dispone de al menos la energía de un movimiento
+     */
+    private boolean puedeRealizarMovimiento() {
+
+        // Se requiere al menos la energía de un desplazamiento.
+        boolean resultado = getBatteryLevel() >= MOVING_COST;
+
+        return resultado;
+    }
+
+    /**
+     * Realiza un movimiento hacia el destino indicado.
+     *
+     * @param destino destino del movimiento
+     * @param step turno actual de la simulación
+     * @return true si ha llegado al destino final o a la estación
+     */
+    private boolean realizarMovimiento(Location destino, int step) {
+
+        boolean haLlegado = false;
+
+        // Se calcula la siguiente ubicación y se consume batería.
+        Location siguiente = getLocation().siguienteUbicacion(destino);
+        reduceBatteryLevel();
+        setLocation(siguiente);
+
+        // Se comprueba si ha llegado al destino final.
+        if (getLocation().equals(getTargetLocation())) {
+            registrarLlegada(step);
+            haLlegado = true;
+
+        // Si llega a la estación, intenta realizar la recarga.
+        } else if (getRechargingLocation() != null
+                && getLocation().equals(getRechargingLocation())) {
+            recharge();
+            haLlegado = true;
+        }
+
+        return haLlegado;
+    }
 }

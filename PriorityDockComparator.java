@@ -10,7 +10,7 @@ import java.util.*;
  */
 public class PriorityDockComparator implements Comparator<Dock>
 {
-    // Se guarda el destino final de la bicicleta.
+    /** Destino final utilizado para comparar las estaciones. */
     private Location targetLocation;
 
     /**

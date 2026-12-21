@@ -17,6 +17,7 @@ public class ComparatorBikeStationId implements Comparator<BikeStation>
      */
     @Override
     public int compare(BikeStation bs1, BikeStation bs2) {
+        // El identificador define el orden ascendente de las estaciones.
         int resultado = bs1.getIdentificador().compareTo(bs2.getIdentificador());
         return resultado;
     }
