@@ -1,0 +1,9 @@
+#BlueJ class context
+#Tue Dec 22 08:40:54 CET 2026
+comment0.target=BikeTierTest
+comment0.text=\r\n Pruebas unitarias del enumerado BikeTier.\r\n\r\n @author Gabriel Marcos de Azc\u00E1rate y Carlos de la Osa Garc\u00EDa\r\n @version 2026\r\n
+comment1.target=void testNumberOfTiers()
+comment1.text=\r\n Comprueba que se definen las cuatro categor\u00EDas de bicicleta.\r\n
+comment2.target=void testTierOrder()
+comment2.text=\r\n Comprueba el orden de categor\u00EDas utilizado por EBikeDemo.\r\n
+numComments=3

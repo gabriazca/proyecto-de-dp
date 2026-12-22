@@ -1,5 +1,5 @@
 #BlueJ class context
-#Mon Dec 21 11:45:08 CET 2026
+#Tue Dec 22 08:42:20 CET 2026
 comment0.target=LocationTest
 comment0.text=\r\n Pruebas de la clase Location.\r\n\r\n @author DP Classes\r\n @version 2026\r\n
 comment1.target=void setUp()
@@ -8,4 +8,6 @@ comment2.target=void testDistance()
 comment2.text=\r\n Comprueba que se calcula correctamente la distancia\r\n entre dos ubicaciones utilizando la distancia de Chebyshev.\r\n
 comment3.target=void testAdjacentLocations()
 comment3.text=\r\n Comprueba que se obtiene correctamente la siguiente ubicaci\u00F3n\r\n al avanzar hacia un destino.\r\n
-numComments=4
+comment4.target=void testEnglishMethodNames()
+comment4.text=\r\n Comprueba tambi\u00E9n los nombres de m\u00E9todo especificados en ingl\u00E9s.\r\n
+numComments=5

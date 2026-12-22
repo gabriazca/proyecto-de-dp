@@ -11,7 +11,10 @@ import static org.junit.Assert.*;
 public class LocationTest
 {
     // Fixtures: ubicaciones que utilizaremos en las pruebas.
+    /** Primera ubicación utilizada en las pruebas. */
     private Location location1;
+
+    /** Segunda ubicación utilizada en las pruebas. */
     private Location location2;
 
     /**
@@ -20,6 +23,7 @@ public class LocationTest
     @Before
     public void setUp()
     {
+        // Se preparan dos posiciones para reutilizarlas en las pruebas.
         location1 = new Location(2, 3);
         location2 = new Location(7, 5);
     }
@@ -68,4 +72,15 @@ public class LocationTest
 
         assertEquals(new Location(2, 4), siguienteVertical);
     }
+
+    /**
+     * Comprueba también los nombres de método especificados en inglés.
+     */
+    @Test
+    public void testEnglishMethodNames()
+    {
+        assertEquals(5, location1.distance(location2));
+        assertEquals(new Location(3, 4), location1.nextLocation(location2));
+    }
+
 }

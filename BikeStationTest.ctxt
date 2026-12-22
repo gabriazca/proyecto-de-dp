@@ -1,11 +1,21 @@
 #BlueJ class context
-#Tue Dec 08 11:19:35 CET 2026
+#Tue Dec 22 08:42:22 CET 2026
 comment0.target=BikeStationTest
-comment0.text=\r\n Pruebas unitarias de la clase BikeStation.\r\n\r\n @author DP Classes\r\n @version 2026\r\n
+comment0.text=\r\n Pruebas unitarias de la gesti\u00F3n y selecci\u00F3n de docks de BikeStation.\r\n\r\n @author Gabriel Marcos de Azc\u00E1rate y Carlos de la Osa Garc\u00EDa\r\n @version 2026\r\n
 comment1.target=void setUp()
-comment1.text=\r\n Prepara la estaci\u00F3n y los docks antes de cada prueba.\r\n
+comment1.text=\r\n Prepara la compa\u00F1\u00EDa, la estaci\u00F3n y las bicicletas antes de cada prueba.\r\n
 comment2.target=void testAddDock()
-comment2.text=\r\n Comprueba que se pueden a\u00F1adir docks correctamente\r\n y que quedan almacenados en la estaci\u00F3n.\r\n
+comment2.text=\r\n Comprueba que se pueden a\u00F1adir docks y recuperarlos por identificador.\r\n
 comment3.target=void testAddNullDock()
-comment3.text=\r\n Comprueba que no se puede a\u00F1adir un dock nulo.\r\n
-numComments=4
+comment3.text=\r\n Comprueba que una estaci\u00F3n rechaza la incorporaci\u00F3n de un dock null.\r\n
+comment4.target=void testGetFirstCompatibleDock()
+comment4.text=\r\n Comprueba que se obtiene el primer dock compatible y libre.\r\n
+comment5.target=void testGetCheapestCompatibleDock()
+comment5.text=\r\n Comprueba que se elige el dock compatible de menor coste efectivo.\r\n
+comment6.target=void testGetFastestCompatibleDock()
+comment6.text=\r\n Comprueba que se elige el dock compatible de mayor velocidad.\r\n
+comment7.target=void testCompatibleDockRejectsNullBike()
+comment7.text=\r\n Comprueba que los m\u00E9todos de selecci\u00F3n rechazan bicicletas null.\r\n
+comment8.target=void testDocksAreUnmodifiable()
+comment8.text=\r\n Comprueba que la colecci\u00F3n de docks no puede modificarse desde fuera.\r\n
+numComments=9
