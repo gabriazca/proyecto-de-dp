@@ -1,15 +1,30 @@
 #BlueJ class context
-#Tue Dec 08 11:19:35 CET 2026
+#Thu Dec 24 09:10:33 CET 2026
 comment0.target=ElectricBikeTest
-comment0.text=\r\n Pruebas unitarias de la clase ElectricBike.\r\n\r\n @author DP Classes\r\n @version 2026\r\n
+comment0.text=\r\n Pruebas unitarias de la jerarqu\u00EDa ElectricBike y sus estrategias.\r\n\r\n @author Gabriel Marcos de Azc\u00E1rate y Carlos de la Osa Garc\u00EDa\r\n @version 2026\r\n
 comment1.target=void setUp()
-comment1.text=\r\n Prepara los objetos necesarios antes de cada prueba.\r\n
+comment1.text=\r\n Prepara la compa\u00F1\u00EDa y una bicicleta base antes de cada prueba.\r\n
+comment10.target=void testCommonStrategyMinimizesTotalRouteDistance()
+comment10.text=\r\n Comprueba que Common minimiza la suma de los dos tramos de la ruta.\r\n
+comment11.target=void testBikeDoesNotMoveWithoutReachableRoute()
+comment11.text=\r\n Comprueba que la bicicleta no avanza si no puede llegar a ning\u00FAn destino.\r\n
+comment12.target=void testDockHistoryIsUnmodifiable()
+comment12.text=\r\n Comprueba que el historial de docks no se puede alterar externamente.\r\n
 comment2.target=void testCreation()
-comment2.text=\r\n Comprueba que una bicicleta se crea correctamente.\r\n
+comment2.text=\r\n Comprueba la inicializaci\u00F3n de la clase base y los cuatro subtipos.\r\n
 comment3.target=void testEnoughBattery()
-comment3.text=\r\n Comprueba si la bicicleta tiene bater\u00EDa suficiente\r\n para llegar a su destino.\r\n
-comment4.target=void testCalculateRoute()
-comment4.text=\r\n Comprueba que se calcula correctamente la ruta\r\n cuando necesita realizar una recarga.\r\n
-comment5.target=void testRecharge()
-comment5.text=\r\n Comprueba que la bicicleta se recarga correctamente\r\n y que se actualizan sus datos y los del dock.\r\n
-numComments=6
+comment3.text=\r\n Comprueba si la bater\u00EDa permite llegar al destino final.\r\n
+comment4.target=void testDistanceToTargetLocation()
+comment4.text=\r\n Comprueba el nombre en ingl\u00E9s del m\u00E9todo de distancia de la bicicleta.\r\n
+comment5.target=void testCalculateRoute()
+comment5.text=\r\n Comprueba que se calcula una ruta con una parada de recarga.\r\n
+comment6.target=void testRecharge()
+comment6.text=\r\n Comprueba que CommonEB se recarga y actualiza sus m\u00E9tricas.\r\n
+comment7.target=void testRechargeNotificationForEverySubtype()
+comment7.text=\r\n Comprueba que cada subtipo notifica correctamente sus recargas.\r\n
+comment8.params=eb dock
+comment8.target=void verificarNotificacion(ElectricBike, Dock)
+comment8.text=\r\n Realiza una recarga y comprueba su registro en la compa\u00F1\u00EDa.\r\n\r\n @param eb bicicleta que va a recargar\r\n @param dock dock compatible con la bicicleta\r\n
+comment9.target=void testCompanyRegistersBikeOnlyOncePerDock()
+comment9.text=\r\n Comprueba que una bicicleta aparece una sola vez por dock\r\n en el registro interno de la compa\u00F1\u00EDa.\r\n
+numComments=13

@@ -1,285 +1,324 @@
 import java.util.ArrayList;
-import java.util.List;
 import java.util.Collections;
-import java.util.*;
+import java.util.List;
+import java.util.Map;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.PrintStream;
+
 /**
- * Proporciona un entorno de demostración y simulación de bicicletas
- * eléctricas y estaciones de recarga.
- * Permite crear los elementos de la simulación, ejecutar los turnos
- * y mostrar la información inicial y final.
+ * Gestiona la creación y ejecución de una simulación de bicicletas
+ * eléctricas, estaciones y puntos de recarga.
  *
- * @author DP Classes
+ * @author Gabriel Marcos de Azcárate y Carlos de la Osa García
  * @version 2026
  */
 public class EBikeDemo
 {
-    // Tamaño máximo del mapa en el eje horizontal (X).
+    /** Tamaño máximo del mapa en el eje horizontal. */
     public static final int MAXX = 20;
 
-    // Tamaño máximo del mapa en el eje vertical (Y).
+    /** Tamaño máximo del mapa en el eje vertical. */
     public static final int MAXY = 20;
 
-    // Número máximo de turnos que se ejecutarán en la simulación.
+    /** Número de turnos de la simulación. */
     public static final int MAXSTEPS = 50;
 
-    // Empresa encargada de gestionar las bicicletas y las estaciones.
+    /** Empresa que gestiona las bicicletas y las estaciones. */
     private EBCompany company;
 
-    // Lista que almacena todas las bicicletas eléctricas de la simulación.
+    /** Bicicletas que participan en la simulación. */
     private List<ElectricBike> bikes;
 
-    // Lista que almacena todas las estaciones de bicicletas de la simulación.
+    /** Estaciones que forman la red de recarga. */
     private List<BikeStation> stations;
 
-    // Tipo de demostración que determina los elementos que se crearán.
+    /** Escenario predeterminado cuando no se indica otro al ejecutar. */
     private static final DemoType DEMO = DemoType.SIMPLE;
 
+    /** Escenario utilizado por esta instancia de la demostración. */
+    private final DemoType demo;
+
     /**
-     * Construye el entorno de demostración.
-     * Inicializa la empresa y las listas de bicicletas y estaciones.
-     * Finalmente, prepara la simulación mediante el método reset().
+     * Construye la demostración y prepara el escenario seleccionado.
      */
     public EBikeDemo()
     {
-        company = new EBCompany("EBBike Cáceres");
-        bikes = new ArrayList<ElectricBike>();
-        stations = new ArrayList<BikeStation>();
-        reset();
+        // Se delega en el constructor que recibe el escenario.
+        this(DEMO);
     }
 
     /**
-     * Ejecuta la simulación durante el número máximo de turnos establecido.
-     * En cada turno, todas las bicicletas realizan su acción correspondiente.
-     * Al finalizar, muestra la información final de la simulación.
+     * Construye la demostración para el escenario indicado.
+     *
+     * @param demo escenario que se ejecutará
+     * @throws NullPointerException si el escenario es null
+     */
+    public EBikeDemo(DemoType demo)
+    {
+        // Se valida y almacena el escenario antes de preparar los datos.
+        if (demo == null) {
+            throw new NullPointerException("El escenario no puede ser null");
+        }
+        this.demo = demo;
+
+        // Se obtiene la instancia única de la empresa.
+        company = EBCompany.getInstance("EBBike Cáceres");
+
+        // Se inicializan las colecciones propias de la demostración.
+        bikes = new ArrayList<ElectricBike>();
+        stations = new ArrayList<BikeStation>();
+
+        // Se prepara el estado inicial.
+        prepararEscenario();
+    }
+
+    /**
+     * Ejecuta la simulación durante el número de turnos establecido.
      */
     public void run()
     {
-        for (int step = 0; step < MAXSTEPS; step++) {
+        // Se ejecutan los turnos en orden creciente.
+        run(MAXSTEPS);
+    }
+
+    /**
+     * Ejecuta la simulación durante un número concreto de turnos.
+     *
+     * @param numberOfSteps número de turnos que se ejecutarán
+     */
+    public void run(int numberOfSteps)
+    {
+        // Se evita ejecutar un número negativo de turnos.
+        if (numberOfSteps < 0) {
+            throw new IllegalArgumentException(
+                "El número de turnos no puede ser negativo");
+        }
+
+        // Se ejecuta cada turno de la simulación.
+        for (int step = 0; step < numberOfSteps; step++) {
             step(step);
         }
 
+        // Se muestra el estado final después del último turno.
         showFinalInfo();
     }
 
     /**
-     * Ejecuta un turno de la simulación para todas las bicicletas.
-     * Comprueba si cada bicicleta ha realizado una recarga o ha llegado
-     * a su destino y muestra su estado actualizado.
+     * Ejecuta un turno para todas las bicicletas en orden de identificador.
      *
-     * @param step Número del turno actual de la simulación.
+     * @param step número del turno actual
      */
     public void step(int step)
     {
+        // Se recorren las bicicletas en el orden establecido por idBike.
         for (ElectricBike eb : bikes) {
-            // Guardamos los datos de la bicicleta antes de realizar su acción.
-            int recargasAntes = eb.getChargesCount();
-            int whAntes = eb.getWsCharged();
-            float costeAntes = eb.getChargestCost();
+            // Se guardan los contadores anteriores para detectar recargas.
+            int chargesBefore = eb.getChargesCount();
+            int whBefore = eb.getWsCharged();
+            float costBefore = eb.getChargestCost();
 
-            // La bicicleta realiza su acción durante el turno actual.
+            // La bicicleta ejecuta su comportamiento durante este turno.
             eb.act(step);
 
-            // Comprobamos si la bicicleta ha realizado una nueva recarga.
-            if (eb.getChargesCount() > recargasAntes) {
-                Dock dock = getLastDock(eb);
-
-                // Calculamos la energía cargada y el coste de esta recarga.
-                int whCargados = eb.getWsCharged() - whAntes;
-                float coste = eb.getChargestCost() - costeAntes;
-
-                // Mostramos los datos de la recarga realizada.
-                System.out.println("(step: " + step + " - ElectricBike: "
-                    + eb.getIdBike() + " recharges: " + whCargados
-                    + "wh at dock: " + dock.getIdDock()
-                    + " with cost: " + coste + "€ ********)");
+            // Se muestra un mensaje si la bicicleta acaba de recargar.
+            if (eb.getChargesCount() > chargesBefore) {
+                mostrarRecarga(eb, step, whBefore, costBefore);
             }
 
-            // Comprobamos si la bicicleta acaba de llegar a su destino final.
-            if (eb.getArrivingStep() == step) {
-                System.out.println("(step: " + step + " - ElectricBike: "
-                    + eb.getIdBike() + " at target destination ********)");
+            // Se informa de la llegada únicamente en el turno en que ocurre.
+            if (eb.getArrivingStep() == step && eb.getArrivingStep() >= 0) {
+                String etiquetaLlegada = eb instanceof PriorityEB
+                    ? eb.getClass().getSimpleName()
+                    : obtenerIdentificacionBicicleta(eb);
+                System.out.println("(step: " + step + " - "
+                    + etiquetaLlegada + " at target destination ********)");
             }
 
-            // Mostramos el estado actualizado de la bicicleta después de actuar.
-            System.out.println("(step: " + step + " - " + eb.toString().substring(1));
+            // Se imprime el estado de la bicicleta después de actuar.
+            System.out.println("(step: " + step + " - "
+                + obtenerRepresentacionBicicleta(eb).substring(1));
         }
     }
 
     /**
-     * Obtiene el último dock utilizado por una bicicleta para recargar.
+     * Muestra los datos de una recarga recién realizada.
      *
-     * @param eb Bicicleta de la que se quiere obtener el último dock utilizado.
-     * @return Último dock utilizado por la bicicleta o null si no ha recargado.
+     * @param eb bicicleta que ha recargado
+     * @param step turno en el que se ha realizado la recarga
+     * @param whBefore energía acumulada antes de recargar
+     * @param costBefore coste acumulado antes de recargar
+     */
+    private void mostrarRecarga(ElectricBike eb, int step,
+                                int whBefore, float costBefore)
+    {
+        // Se recupera el último dock registrado por la bicicleta.
+        Dock dock = getLastDock(eb);
+
+        // Se calculan la energía y el coste correspondientes a esta recarga.
+        int whCharged = eb.getWsCharged() - whBefore;
+        // Se calcula el coste de esta recarga, no la diferencia entre
+        // dos acumulados float que puede perder precisión.
+        float cost = dock == null ? 0.0f : dock.calculateChargingCost(whCharged);
+
+        // Se muestra el mensaje con el tipo real de bicicleta.
+        if (dock != null) {
+            System.out.println(">>>>(step: " + step + " - "
+                + obtenerIdentificacionBicicleta(eb) + " recharges: "
+                + whCharged + "wh at dock: " + dock.getIdDock()
+                + " with cost: " + cost + "€ ********)");
+        }
+    }
+
+    /**
+     * Obtiene el último dock utilizado por una bicicleta.
+     *
+     * @param eb bicicleta de la que se consulta el historial
+     * @return último dock almacenado o null si todavía no ha recargado
      */
     private Dock getLastDock(ElectricBike eb)
     {
-        Dock ultimo = null;
+        Dock resultado = null;
+        List<Dock> historial = eb.getRechargeHistory();
 
-        // Recorremos los docks utilizados y guardamos el último de la colección.
-        for (Dock dock : eb.getDocks()) {
-            ultimo = dock;
+        // Se obtiene el último elemento según el orden cronológico.
+        if (!historial.isEmpty()) {
+            resultado = historial.get(historial.size() - 1);
         }
 
-        return ultimo;
+        return resultado;
     }
 
     /**
-     * Reinicia la simulación y prepara de nuevo todos sus elementos.
-     * Limpia las listas, reinicia la empresa, crea las bicicletas,
-     * las estaciones y los docks, y configura las rutas iniciales.
-     * Finalmente, muestra la información de partida.
+     * Reinicia la compañía y reconstruye todos los elementos del escenario.
      */
     public void reset()
     {
-        // Vaciamos las listas para eliminar los elementos anteriores.
+        // Se reconstruye el escenario desde su estado inicial.
+        prepararEscenario();
+    }
+
+    /**
+     * Limpia y vuelve a construir el escenario completo.
+     */
+    private void prepararEscenario()
+    {
+        // Se eliminan los elementos de la ejecución anterior.
         bikes.clear();
         stations.clear();
-
-        // Reiniciamos los datos almacenados en la empresa.
         company.reset();
 
-        // Creamos las bicicletas, las estaciones y sus correspondientes docks.
+        // Se crean y registran los elementos en el orden requerido.
         createElectricBikes();
         createStations();
         createDocks();
-
-        // Calculamos las rutas iniciales de todas las bicicletas.
         configureRoutes();
 
-        // Mostramos los datos iniciales de la simulación.
+        // Se muestra la información antes de iniciar la simulación.
         showInitialInfo();
     }
 
     /**
-     * Crea las bicicletas eléctricas que participarán en la simulación.
-     * Establece sus posiciones iniciales, destinos, identificadores
-     * y capacidades de batería según el tipo de demostración seleccionado.
+     * Crea las bicicletas del escenario y las registra en la compañía.
      */
     private void createElectricBikes()
     {
-        // Coordenadas de las posiciones iniciales de las bicicletas.
+        // Se utilizan las diez configuraciones definidas para los escenarios.
         Location[] locations = {
-            new Location(10,13), new Location(8,4),
-            new Location(8,4), new Location(15,10),
-            new Location(1,1), new Location(2,2),
-            new Location(11,13), new Location(14,16)
+            new Location(1, 1), new Location(1, 1),
+            new Location(1, 19), new Location(1, 19),
+            new Location(19, 1), new Location(19, 1),
+            new Location(10, 19), new Location(19, 10),
+            new Location(10, 10), new Location(10, 10)
         };
 
-        // Coordenadas de los destinos finales de las bicicletas.
-        Location[] targetLocations = {
-            new Location(1,1), new Location(19,19),
-            new Location(12,17), new Location(4,4),
-            new Location(1,10), new Location(5,5),
-            new Location(8,7), new Location(19,19)
+        Location[] targets = {
+            new Location(20, 20), new Location(20, 20),
+            new Location(19, 1), new Location(19, 1),
+            new Location(1, 19), new Location(1, 19),
+            new Location(19, 10), new Location(10, 19),
+            new Location(10, 20), new Location(20, 10)
         };
 
-        // Creamos el número de bicicletas establecido para la demostración.
-        for (int i = 0; i < DEMO.getNumBikesToCreate(); i++) {
-            ElectricBike eb = new ElectricBike(
-                company, locations[i], targetLocations[i],
-                "EBCC" + i, (i + 1) * 15
-            );
+        // Se crean tantas bicicletas como indique el escenario seleccionado.
+        for (int i = 0; i < demo.getNumBikesToCreate(); i++) {
+            BikeTier tier = BikeTier.values()[i % BikeTier.numTiers()];
+            int capacity = (i + 1) * (20 - i);
+            ElectricBike eb = crearBicicleta(tier, locations[i],
+                targets[i], "EBCC" + i, capacity);
 
-            // Registramos cada bicicleta en la empresa y en la lista.
+            // La compañía y la demo mantienen la misma flota.
             company.addElectricBike(eb);
             bikes.add(eb);
         }
 
-        // Ordenamos las bicicletas según su identificador.
-        bikes.sort(new ComparatorEBPlate());
+        // Se mantiene el orden creciente por identificador.
+        Collections.sort(bikes, new ComparatorEBPlate());
     }
 
     /**
-     * Crea las estaciones de bicicletas y establece sus ubicaciones
-     * en el mapa según el escenario de demostración seleccionado.
+     * Crea una bicicleta y su estrategia según la categoría indicada.
+     *
+     * @param tier categoría de la bicicleta
+     * @param location ubicación inicial
+     * @param target destino final
+     * @param id identificador de la bicicleta
+     * @param capacity capacidad de batería
+     * @return bicicleta concreta con su estrategia asignada
      */
-    private void createStations()
+    private ElectricBike crearBicicleta(BikeTier tier, Location location,
+                                        Location target, String id,
+                                        int capacity)
     {
-        // Coordenadas de las ubicaciones de las estaciones.
-        Location[] locations = {
-            new Location(10,5), new Location(10,11),
-            new Location(14,16), new Location(8,4)
-        };
+        ElectricBike resultado;
 
-        // Creamos el número de estaciones establecido para la demostración.
-        for (int i = 0; i < DEMO.getNumStationsToCreate(); i++) {
-            BikeStation bs = new BikeStation("CC0" + i, locations[i]);
-
-            // Registramos cada estación en la empresa y en la lista.
-            company.addBikeStation(bs);
-            stations.add(bs);
+        // Se instancia la clase concreta correspondiente a la categoría.
+        switch (tier) {
+            case PRIORITY:
+                resultado = new PriorityEB(company, location, target, id, capacity);
+                resultado.setRechargingStrategy(new PriorityRechargingStrategy());
+                break;
+            case COMMON:
+                resultado = new CommonEB(company, location, target, id, capacity);
+                resultado.setRechargingStrategy(new CommonRechargingStrategy());
+                break;
+            case URBAN:
+                resultado = new UrbanEB(company, location, target, id, capacity);
+                resultado.setRechargingStrategy(new UrbanRechargingStrategy());
+                break;
+            case PREMIUM:
+                resultado = new PremiumEB(company, location, target, id, capacity);
+                resultado.setRechargingStrategy(new PremiumRechargingStrategy());
+                break;
+            default:
+                throw new IllegalArgumentException(
+                    "Categoría de bicicleta no válida");
         }
 
-        // Ordenamos las estaciones según su identificador.
-        stations.sort(new ComparatorBikeStationId());
+        return resultado;
     }
-
-    /**
-     * Crea los docks correspondientes a cada estación.
-     * Asigna a cada dock un identificador, una velocidad de carga
-     * y una tarifa de recarga.
-     */
-    private void createDocks()
-    {
-        // Recorremos todas las estaciones creadas.
-        for (BikeStation station : stations) {
-
-            // Creamos el número de docks establecido para cada estación.
-            for (int i = 0; i < DEMO.getNumDocksToCreate(); i++) {
-                Dock d = new Dock(
-                    station.getIdentificador() + "_00" + i,
-                    (i + 1) * 20,
-                    (i + 1) * 0.20f
-                );
-
-                // Añadimos el dock a la estación correspondiente.
-                station.anadirDock(d);
-            }
-        }
-    }
-
-    /**
-     * Calcula y configura la ruta inicial de cada bicicleta.
-     * Cada bicicleta determina si puede llegar directamente a su destino
-     * o si necesita realizar una parada en una estación de recarga.
-     */
-    private void configureRoutes()
-    {
-        // Recorremos todas las bicicletas y calculamos sus rutas.
-        for (ElectricBike eb : bikes) {
-            eb.calculateRoute();
-        }
-    }
-
-    /**
-     * Muestra la información inicial de la simulación.
-     * Presenta los datos de la empresa, las bicicletas, las estaciones
-     * y los docks antes de comenzar la ejecución.
-     */
     private void showInitialInfo()
     {
-        // Mostramos el nombre de la empresa.
+        // Se muestra el nombre de la compañía.
         System.out.println("( Compañía " + company.getName() + " )");
-
         System.out.println("(-------------------)");
         System.out.println("( Electric Bikes )");
         System.out.println("(-------------------)");
 
-        // Mostramos la información inicial de todas las bicicletas.
+        // Se muestran las bicicletas en orden creciente por identificador.
         for (ElectricBike eb : bikes) {
-            System.out.println(eb);
+            System.out.println(obtenerRepresentacionBicicleta(eb));
         }
 
         System.out.println("(-------------------)");
         System.out.println("( Bike Stations )");
         System.out.println("(-------------------)");
 
-        // Mostramos cada estación y los docks que tiene asociados.
+        // Cada estación ya contiene los docks ordenados por ComparatorDocks.
         for (BikeStation station : stations) {
             System.out.println(station);
-
             for (Dock dock : station.getDocks()) {
-                System.out.println(dock);
+                System.out.println(obtenerRepresentacionDock(dock));
             }
         }
 
@@ -287,32 +326,27 @@ public class EBikeDemo
         System.out.println("( Simulation start )");
         System.out.println("(------------------)");
     }
-
-    /**
-     * Muestra la información final de la simulación.
-     * Presenta las bicicletas ordenadas por su turno de llegada y los docks
-     * utilizados por cada una. También muestra las estaciones ordenadas
-     * según el número de bicicletas recargadas y la información de sus docks.
+       /**
+     * Muestra la información final de bicicletas y estaciones.
      */
     private void showFinalInfo()
     {
         System.out.println("(-------------------)");
         System.out.println("( Final information )");
         System.out.println("(-------------------)");
-
         System.out.println("(-------------------)");
         System.out.println("( Electric Bikes )");
         System.out.println("(-------------------)");
 
-        // Ordenamos las bicicletas según su turno de llegada al destino.
-        bikes.sort(new ComparatorEBArrivingStep());
+        // Se ordenan por turno de llegada y después por identificador.
+        Collections.sort(bikes, new ComparatorEBArrivingStep());
 
-        // Mostramos cada bicicleta y los docks en los que ha recargado.
+        // Se muestran todos los docks utilizados, incluidos los repetidos.
         for (ElectricBike eb : bikes) {
-            System.out.println(eb);
+            System.out.println(obtenerRepresentacionBicicleta(eb));
 
-            // Mostramos los docks utilizados por la bicicleta.
-            for (Dock dock : eb.getDocks()) {
+            // Se consulta el historial cronológico de recargas.
+            for (Dock dock : eb.getRechargeHistory()) {
                 System.out.println("(Dock: " + dock.getIdDock() + ")");
             }
         }
@@ -321,22 +355,24 @@ public class EBikeDemo
         System.out.println("( Bike Stations )");
         System.out.println("(-------------------)");
 
-        // Ordenamos las estaciones según el número de bicicletas recargadas.
-        stations.sort(new ComparatorBikeStationNumerRecharged());
+        // Se ordenan las estaciones por número de bicicletas recargadas.
+        Collections.sort(stations, new ComparatorBikeStationNumerRecharged());
 
-        // Mostramos las estaciones y la información de sus docks.
+        // Se muestran estaciones, docks y todos sus eventos de recarga.
         for (BikeStation station : stations) {
             System.out.println(station);
-
             for (Dock dock : station.getDocks()) {
-                System.out.println(dock);
+                System.out.println(obtenerRepresentacionDock(dock));
 
-                // Mostramos las bicicletas que han recargado en cada dock.
-                for (ElectricBike eb : dock.getBikesRecharged()) {
-                    System.out.println(eb);
+                // Se conserva cada uso del dock, incluso si una bicicleta se repite.
+                for (ElectricBike eb : dock.getRechargeHistory()) {
+                    System.out.println(obtenerRepresentacionBicicleta(eb));
                 }
             }
         }
+
+        // Se muestra el registro global de recargas de la compañía.
+        showCompanyInfo();
     }
 /**
  * Método principal que inicia la ejecución del programa.

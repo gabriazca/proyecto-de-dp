@@ -1,9 +1,15 @@
 #BlueJ class context
-#Tue Dec 08 11:09:55 CET 2026
+#Thu Dec 24 09:10:31 CET 2026
 comment0.target=DockTest
-comment0.text=\r\n Pruebas unitarias de la clase Dock.\r\n\r\n @author DP Classes\r\n @version 2026\r\n
+comment0.text=\r\n Pruebas unitarias de compatibilidad y coste de los distintos docks.\r\n\r\n @author Gabriel Marcos de Azc\u00E1rate y Carlos de la Osa Garc\u00EDa\r\n @version 2026\r\n
 comment1.target=void setUp()
-comment1.text=\r\n Prepara la empresa, la bicicleta y el dock\r\n antes de ejecutar cada prueba.\r\n
+comment1.text=\r\n Prepara una compa\u00F1\u00EDa y las cuatro categor\u00EDas de bicicleta.\r\n
 comment2.target=void testRecharge()
-comment2.text=\r\n Comprueba que una recarga actualiza correctamente\r\n el coste, registra la bicicleta y ocupa el dock.\r\n
-numComments=3
+comment2.text=\r\n Comprueba que recharge calcula el coste y registra la bicicleta.\r\n
+comment3.target=void testRejectsIncompatibleBike()
+comment3.text=\r\n Comprueba que StandardDock rechaza una bicicleta no compatible.\r\n
+comment4.target=void testChargingCostForEveryDockType()
+comment4.text=\r\n Comprueba el coste de recarga espec\u00EDfico de cada tipo de dock.\r\n
+comment5.target=void testRejectsNegativeEnergy()
+comment5.text=\r\n Comprueba que una cantidad de energ\u00EDa negativa se rechaza.\r\n
+numComments=6
