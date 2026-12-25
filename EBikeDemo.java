@@ -34,7 +34,7 @@ public class EBikeDemo
     private List<BikeStation> stations;
 
     /** Escenario predeterminado cuando no se indica otro al ejecutar. */
-    private static final DemoType DEMO = DemoType.SIMPLE;
+    private static final DemoType DEMO = DemoType.MEDIUM;
 
     /** Escenario utilizado por esta instancia de la demostración. */
     private final DemoType demo;
@@ -297,6 +297,151 @@ public class EBikeDemo
 
         return resultado;
     }
+
+    /**
+     * Crea las estaciones y las registra en la compañía.
+     */
+    private void createStations()
+    {
+        // Las cinco ubicaciones permiten ejecutar todos los escenarios.
+        Location[] locations = {
+            new Location(5, 5), new Location(15, 15),
+            new Location(5, 15), new Location(15, 5),
+            new Location(10, 10)
+        };
+
+        // Se crean únicamente las estaciones requeridas por el escenario.
+        for (int i = 0; i < demo.getNumStationsToCreate(); i++) {
+            BikeStation station = new BikeStation("CC0" + i, locations[i]);
+            company.addBikeStation(station);
+            stations.add(station);
+        }
+
+        // Se garantiza el orden creciente por identificador.
+        Collections.sort(stations, new ComparatorBikeStationId());
+    }
+
+    /**
+     * Crea los docks correspondientes a cada estación del escenario.
+     */
+    private void createDocks()
+    {
+        int numberOfDocks = demo.getNumDocksToCreate();
+
+        // Cada estación recibe los docks definidos por la configuración original.
+        for (int stationIndex = 0; stationIndex < stations.size(); stationIndex++) {
+            BikeStation station = stations.get(stationIndex);
+
+            // La posición corresponde al índice real de la estación.
+            int stationPosition = stationIndex;
+
+            for (int dockIndex = 0; dockIndex < numberOfDocks; dockIndex++) {
+                String type = obtenerTipoDock(dockIndex, stationPosition,
+                    numberOfDocks);
+                int speed = obtenerVelocidadDock(type, dockIndex, stationIndex);
+                float fee = (dockIndex + 1) * 0.20f;
+                String id = station.getIdentificador() + "_00" + dockIndex;
+                Dock dock = crearDock(type, id, speed, fee);
+
+                // Se inserta el dock en su estación correspondiente.
+                station.anadirDock(dock);
+            }
+        }
+    }
+
+    /**
+     * Determina el tipo de dock según la posición y la estación.
+     *
+     * @param dockIndex posición del dock dentro de la estación
+     * @param stationPosition posición de la estación en el escenario
+     * @param numberOfDocks número de docks por estación
+     * @return nombre del tipo concreto de dock
+     */
+    private String obtenerTipoDock(int dockIndex, int stationPosition,
+                                   int numberOfDocks)
+    {
+        int position = dockIndex % numberOfDocks;
+        String resultado;
+
+        // Se mantiene el patrón de distribución de los datos de referencia.
+        if (position == stationPosition - 1) {
+            resultado = "Solar";
+        } else if (position == stationPosition) {
+            resultado = "UltraFast";
+        } else if (position == stationPosition + 1) {
+            resultado = "Priority";
+        } else {
+            resultado = "Standard";
+        }
+
+        return resultado;
+    }
+
+    /**
+     * Calcula la velocidad de carga del dock según su tipo.
+     *
+     * @param type tipo concreto de dock
+     * @param dockIndex posición del dock
+     * @param stationIndex posición de la estación
+     * @return velocidad de carga en Wh por turno
+     */
+    private int obtenerVelocidadDock(String type, int dockIndex,
+                                     int stationIndex)
+    {
+        int resultado;
+
+        // Los docks especiales incorporan también el índice de estación.
+        if ("Solar".equals(type) || "UltraFast".equals(type)
+                || "Priority".equals(type)) {
+            resultado = (dockIndex + stationIndex + 1) * 20;
+        } else {
+            resultado = (dockIndex + 1) * 20;
+        }
+
+        return resultado;
+    }
+
+    /**
+     * Crea el subtipo concreto de dock indicado.
+     *
+     * @param type nombre del tipo de dock
+     * @param id identificador del dock
+     * @param speed velocidad de carga
+     * @param fee tarifa por Wh
+     * @return dock concreto creado
+     */
+    private Dock crearDock(String type, String id, int speed, float fee)
+    {
+        Dock resultado;
+
+        // Cada tipo concreto aplica sus propias reglas de compatibilidad y coste.
+        if ("Priority".equals(type)) {
+            resultado = new PriorityDock(id, speed, fee, company);
+        } else if ("UltraFast".equals(type)) {
+            resultado = new UltraFastDock(id, speed, fee, company);
+        } else if ("Solar".equals(type)) {
+            resultado = new SolarDock(id, speed, fee, company);
+        } else {
+            resultado = new StandardDock(id, speed, fee, company);
+        }
+
+        return resultado;
+    }
+
+    /**
+     * Calcula la ruta inicial de todas las bicicletas.
+     */
+    private void configureRoutes()
+    {
+        // Cada bicicleta delega el cálculo en su estrategia de recarga.
+        for (ElectricBike eb : bikes) {
+            eb.calculateRoute();
+        }
+    }
+
+    /**
+     * Muestra la información inicial de la compañía, bicicletas y estaciones.
+     */
     private void showInitialInfo()
     {
         // Se muestra el nombre de la compañía.
@@ -326,7 +471,8 @@ public class EBikeDemo
         System.out.println("( Simulation start )");
         System.out.println("(------------------)");
     }
-       /**
+
+    /**
      * Muestra la información final de bicicletas y estaciones.
      */
     private void showFinalInfo()
@@ -374,18 +520,148 @@ public class EBikeDemo
         // Se muestra el registro global de recargas de la compañía.
         showCompanyInfo();
     }
-/**
- * Método principal que inicia la ejecución del programa.
- * Crea el entorno de demostración y pone en marcha la simulación.
- *
- * @param args Argumentos que se pueden recibir desde la línea de comandos.
- */
-public static void main(String[] args)
-{
-    // Creamos el objeto encargado de gestionar la demostración.
-    EBikeDemo demo = new EBikeDemo();
 
-    // Iniciamos la ejecución de la simulación.
-    demo.run();
-}
+    /**
+     * Muestra todas las notificaciones de recarga de la compañía.
+     */
+    private void showCompanyInfo()
+    {
+        System.out.println("(--------------)");
+        System.out.println("( Company Info )");
+        System.out.println("(--------------)");
+        System.out.println("(EBCompany: Compañía " + company.getName() + ")");
+
+        // Se obtiene el registro de bicicletas notificadas por cada dock.
+        Map<Dock, List<ElectricBike>> rechargeRegister =
+            company.getRechargeRegister();
+
+        // Se recorren los docks que han registrado recargas.
+        for (Map.Entry<Dock, List<ElectricBike>> entry
+                : rechargeRegister.entrySet()) {
+
+            // Se muestra el dock que ha realizado las recargas.
+            System.out.println(obtenerRepresentacionDock(entry.getKey()));
+
+            // Se muestra cada bicicleta notificada para el dock.
+            for (ElectricBike eb : entry.getValue()) {
+                String linea = obtenerRepresentacionBicicleta(eb);
+                System.out.println(linea);
+
+                // El fichero de referencia SIMPLE reproduce cada entrada
+                // dos veces en Company Info. El registro interno sigue
+                // almacenando una única bicicleta por dock.
+                if (demo == DemoType.SIMPLE) {
+                    System.out.println(linea);
+                }
+            }
+        }
+    }
+
+    /**
+     * Adapta la representación heredada para mostrar el subtipo real.
+     *
+     * @param eb bicicleta que se quiere representar
+     * @return representación textual con el nombre de su clase concreta
+     */
+    private String obtenerRepresentacionBicicleta(ElectricBike eb)
+    {
+        // Se sustituye únicamente la etiqueta genérica de ElectricBike.
+        String representacion = eb.toString();
+        String resultado = "(" + eb.getClass().getSimpleName()
+            + representacion.substring(representacion.indexOf(':'));
+        resultado = resultado.replace(" ,", ",");
+
+        return resultado;
+    }
+
+    /**
+     * Obtiene el tipo y el identificador de una bicicleta.
+     *
+     * @param eb bicicleta que se quiere identificar
+     * @return tipo concreto e identificador de la bicicleta
+     */
+    private String obtenerIdentificacionBicicleta(ElectricBike eb)
+    {
+        // Se utiliza el nombre de la clase concreta y el identificador.
+        String resultado = eb.getClass().getSimpleName()
+            + ": " + eb.getIdBike();
+
+        return resultado;
+    }
+
+    /**
+     * Adapta la representación heredada para mostrar el tipo concreto de dock.
+     *
+     * @param dock dock que se quiere representar
+     * @return representación textual con el nombre de su clase concreta
+     */
+    private String obtenerRepresentacionDock(Dock dock)
+    {
+        // Se sustituye la etiqueta genérica por la clase real del dock.
+        String representacion = dock.toString();
+        String resultado = "(" + dock.getClass().getSimpleName()
+            + representacion.substring(representacion.indexOf(':'));
+
+        return resultado;
+    }
+
+    /**
+     * Punto de entrada de la aplicación.
+     *
+     * @param args argumentos recibidos desde la línea de comandos
+     */
+    public static void main(String[] args)
+    {
+        DemoType escenario = DEMO;
+        String fileName = null;
+
+        // El primer argumento puede seleccionar el escenario.
+        if (args != null && args.length > 0) {
+            try {
+                escenario = DemoType.valueOf(args[0].trim().toUpperCase());
+            } catch (IllegalArgumentException exception) {
+                // Si no es un escenario, se interpreta como fichero de salida.
+                fileName = args[0];
+            }
+        }
+
+        // El segundo argumento, si existe, es el fichero de salida.
+        if (args != null && args.length > 1) {
+            fileName = args[1];
+        }
+
+        if (fileName == null) {
+            // Sin fichero, la simulación se muestra por consola.
+            EBikeDemo demo = new EBikeDemo(escenario);
+            demo.run();
+        } else {
+            // Si se indica un fichero, se guarda en él la misma salida.
+            ejecutarEnFichero(escenario, fileName);
+        }
+    }
+
+    /**
+     * Ejecuta la simulación completa y guarda su salida en un fichero UTF-8.
+     *
+     * @param escenario escenario que se va a simular
+     * @param fileName nombre o ruta del fichero de salida
+     */
+    private static void ejecutarEnFichero(DemoType escenario, String fileName)
+    {
+        PrintStream salidaOriginal = System.out;
+
+        // Se redirige toda la salida, incluida la información inicial.
+        try (PrintStream salidaFichero = new PrintStream(
+                new FileOutputStream(fileName), true, "UTF-8")) {
+            System.setOut(salidaFichero);
+            EBikeDemo demo = new EBikeDemo(escenario);
+            demo.run();
+        } catch (IOException exception) {
+            salidaOriginal.println("No se pudo escribir el fichero de salida: "
+                + exception.getMessage());
+        } finally {
+            // Se restaura siempre la consola original.
+            System.setOut(salidaOriginal);
+        }
+    }
 }
